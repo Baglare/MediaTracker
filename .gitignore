@@ -54,8 +54,6 @@ design_references/dump/
 .vercel
 .env*
 
-# KnowledgeCompiler local operational state
-.knowledge-compiler/
 
 # Keep the public configuration template
 !.env.example

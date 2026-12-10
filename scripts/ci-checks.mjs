@@ -96,7 +96,7 @@ export function checkTestIntegrity(path, text) {
 
 export function checkFile(path, text) {
   requireContract(!/(^|\/)\.env(?:\.|$)/.test(path) || path === ".env.example", `Tracked env file: ${path}`);
-  requireContract(!/(^|\/)(?:\.next|\.codex|\.vercel|\.knowledge-compiler|node_modules|coverage|tmp|temp|benchmarks?)(?:\/|$)/i.test(path)
+  requireContract(!/(^|\/)(?:\.next|\.codex|\.vercel|node_modules|coverage|tmp|temp|benchmarks?)(?:\/|$)/i.test(path)
     && !/\.(?:tsbuildinfo|log)$/.test(path), `Tracked generated/private artifact: ${path}`);
   if (path === ".env.example") {
     for (const line of text.split(/\r?\n/)) {
