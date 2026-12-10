@@ -234,6 +234,7 @@ export interface ProfilePresentationPreferences {
 
 export type ChartPaletteId =
   | "standard"
+  | "vivid"
   | "ocean"
   | "pastel"
   | "high_contrast"

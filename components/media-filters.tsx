@@ -35,28 +35,24 @@ interface WorldSwitcherProps {
   onThemeChange: (theme: ThemeFilter) => void;
 }
 
-const WORLD_OPTIONS: { label: string; value: ThemeFilter; icon: string }[] = [
-  { label: "Tümü", value: "all", icon: "🌐" },
-  { label: "Doğu", value: "east", icon: "🏯" },
-  { label: "Kadraj", value: "screen", icon: "🎞️" },
-  { label: "Arşiv", value: "library", icon: "📚" },
+const WORLD_OPTIONS: { label: string; value: ThemeFilter; kinds: string; band: string }[] = [
+  { label: "Tümü", value: "all", kinds: "her şey", band: "var(--app-text-primary)" },
+  { label: "Doğu", value: "east", kinds: "anime · manga · novel", band: "var(--obi-east)" },
+  { label: "Kadraj", value: "screen", kinds: "film · dizi", band: "var(--obi-screen)" },
+  { label: "Arşiv", value: "library", kinds: "kitap", band: "var(--obi-arch)" },
 ];
 
 /**
- * R18.1: Dünya filtresi artık küçük bir filtre chip'i değil; LibraryControlBar
- * altında öne çıkan bir segmented control. Aktif Dünya `--w-*` token'larına
- * bağlanır (R12) — "Tümü" iken nötr zinc, bir dünya seçili iken o dünyanın
- * tonu. WorldHero ile aynı renk kimliğini paylaşır.
+ * Obi: Dünya seçimi standart bir sekme şerididir. Her sekme dünyanın adını
+ * ve içerdiği türleri birlikte yazar ("Doğu · anime, manga, novel"); aktif
+ * sekmenin altında o dünyanın kuşak renginde kalın bir çizgi durur.
  */
 export function WorldSwitcher({ activeTheme, onThemeChange }: WorldSwitcherProps) {
   return (
     <div
       role="tablist"
       aria-label="Dünya"
-      // R20: Mobilde wrap yerine yatay scroll (parent overflow-x-auto'lar).
-      // Pill'ler shrink etmesin; aktif/pasif state aynı genişlikte ve net.
-      // sm+'da kontrol bar dar olursa wrap'a izin verilir.
-      className="inline-flex flex-nowrap sm:flex-wrap items-center gap-1 rounded-xl border border-zinc-800/70 bg-zinc-950/50 p-1 w-max sm:w-auto"
+      className="flex w-max min-w-full flex-nowrap items-stretch gap-1 border-b border-[var(--app-border)]"
     >
       {WORLD_OPTIONS.map((opt) => {
         const isActive = activeTheme === opt.value;
@@ -67,14 +63,20 @@ export function WorldSwitcher({ activeTheme, onThemeChange }: WorldSwitcherProps
             role="tab"
             aria-selected={isActive}
             onClick={() => onThemeChange(opt.value)}
-            className={`group inline-flex shrink-0 items-center gap-1.5 px-3 h-9 sm:h-auto sm:py-1.5 rounded-lg text-[12.5px] font-medium tracking-wide transition-colors cursor-pointer ${
-              isActive
-                ? "bg-[var(--w-soft)] text-[var(--w-primary-strong)] ring-1 ring-[color-mix(in_srgb,var(--w-primary)_40%,transparent)]"
-                : "text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800/40"
+            className={`group relative -mb-px flex shrink-0 cursor-pointer flex-col items-start px-4 pb-2.5 pt-2 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)] ${
+              isActive ? "text-[var(--app-text-primary)]" : "text-[var(--app-text-muted)] hover:text-[var(--app-text-primary)]"
             }`}
           >
-            <span className="text-sm leading-none">{opt.icon}</span>
-            <span>{opt.label}</span>
+            <span className="flex items-center gap-2 text-[16px] font-semibold">
+              <span aria-hidden="true" className="h-2.5 w-2.5 rounded-[2px]" style={{ background: opt.band }} />
+              {opt.label}
+            </span>
+            <span className="mt-0.5 pl-[18px] text-[12px] font-medium text-[var(--app-text-muted)]">{opt.kinds}</span>
+            <span
+              aria-hidden="true"
+              className={`absolute inset-x-2 bottom-0 h-[3px] rounded-t transition-opacity ${isActive ? "opacity-100" : "opacity-0"}`}
+              style={{ background: opt.band }}
+            />
           </button>
         );
       })}
@@ -111,7 +113,7 @@ export function StatusFilterRow({ activeStatus, onStatusChange }: StatusFilterRo
     // (flex-nowrap + overflow-x-auto) düşer. sm+'da eski tek-satır flex-wrap
     // davranışı korunur. Chip yüksekliği h-8 → daha rahat dokunma.
     <div className="flex flex-col sm:flex-row sm:items-center sm:flex-wrap gap-y-1.5 sm:gap-x-3 sm:gap-y-2">
-      <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-500 shrink-0">
+      <span className="text-[13px] font-semibold text-[var(--app-text-secondary)] shrink-0">
         Durum
       </span>
       <div className="-mx-1 flex sm:flex-wrap items-center gap-1.5 overflow-x-auto sm:overflow-visible scrollbar-hide px-1 touch-pan-x">
@@ -122,14 +124,13 @@ export function StatusFilterRow({ activeStatus, onStatusChange }: StatusFilterRo
               key={opt.value}
               type="button"
               onClick={() => onStatusChange(opt.value)}
-              className={`inline-flex h-8 shrink-0 items-center gap-1 px-2.5 text-[11.5px] font-medium whitespace-nowrap rounded-md transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)] sm:h-auto sm:py-1 ${
+              className={`inline-flex h-8 shrink-0 items-center px-3 text-[13px] font-medium whitespace-nowrap rounded-md transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)] ${
                 isActive
-                  ? "border border-[var(--app-selected-border)] bg-[var(--app-selected-bg)] text-[var(--app-selected-text)] shadow-sm"
-                  : "border border-[var(--app-border)] bg-[var(--app-surface-1)] text-[var(--app-text-muted)] hover:bg-[var(--app-hover)] hover:text-[var(--app-text-primary)]"
+                  ? "bg-[var(--app-text-primary)] text-[var(--app-bg)] font-semibold"
+                  : "border border-[var(--app-border)] text-[var(--app-text-secondary)] hover:bg-[var(--app-hover)] hover:text-[var(--app-text-primary)]"
               }`}
               aria-pressed={isActive}
             >
-              {isActive && <span aria-hidden="true" className="font-bold">✓</span>}
               {opt.label}
             </button>
           );

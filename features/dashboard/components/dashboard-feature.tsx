@@ -42,8 +42,8 @@ export default function DashboardFeature({
     <div>
       <PageHeader
         icon={LayoutDashboard}
-        title="Dashboard"
-        subtitle="Genel istatistikler ve son aktiviteler"
+        title="Ana sayfa"
+        subtitle="Kaldığın yerler ve kitaplığının kısa özeti"
         actions={
           <Link
             href="/?tab=settings#layout"
@@ -55,7 +55,6 @@ export default function DashboardFeature({
           </Link>
         }
       />
-      <UpcomingReleaseSummary releases={releases} compact className="mb-4 xl:hidden" />
       {isLayoutHydrated ? (
         <EnhancedDashboard {...props} />
       ) : (
@@ -66,6 +65,7 @@ export default function DashboardFeature({
           <p className="text-sm text-[var(--app-text-muted)]">Dashboard düzeni yükleniyor...</p>
         </div>
       )}
+      <UpcomingReleaseSummary releases={releases} compact className="mt-9 2xl:hidden" />
     </div>
   );
 }

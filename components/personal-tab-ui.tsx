@@ -54,7 +54,7 @@ export function PersonalControls({
         />
       </div>
       <div className="flex items-center gap-2 min-w-0">
-        <label className="text-[11px] uppercase tracking-[0.14em] text-zinc-500 font-semibold shrink-0">Sırala</label>
+        <label className="text-[12px] uppercase tracking-[0.14em] text-zinc-500 font-semibold shrink-0">Sırala</label>
         <select
           value={sortValue}
           onChange={(event) => onSortChange(event.target.value)}
@@ -81,7 +81,7 @@ export function PersonalMetricCard({
 }) {
   return (
     <div className="rounded-2xl border border-zinc-800/60 bg-zinc-900/35 p-4 min-w-0">
-      <p className="text-[11px] uppercase tracking-[0.14em] text-zinc-500 font-semibold truncate">{label}</p>
+      <p className="text-[12px] uppercase tracking-[0.14em] text-zinc-500 font-semibold truncate">{label}</p>
       <p className={`mt-2 text-2xl font-semibold tabular-nums truncate ${accent ? "text-amber-200" : "text-zinc-100"}`}>{value}</p>
       {hint && <p className="mt-1 text-xs text-zinc-500 truncate">{hint}</p>}
     </div>
@@ -93,14 +93,17 @@ export function DistributionBar({
   count,
   max,
   tone = "amber",
+  color,
 }: {
   label: string;
   count: number;
   max: number;
   tone?: "amber" | "violet" | "emerald" | "rose" | "sky";
+  /** Obi: dünya çubukları kendi kuşak rengini verir (ör. var(--obi-east)). */
+  color?: string;
 }) {
-  const toneClass =
-    tone === "violet" ? "bg-violet-400"
+  const toneClass = color ? ""
+    : tone === "violet" ? "bg-violet-400"
     : tone === "emerald" ? "bg-emerald-400"
     : tone === "rose" ? "bg-rose-400"
     : tone === "sky" ? "bg-sky-400"
@@ -109,11 +112,11 @@ export function DistributionBar({
   return (
     <div className="min-w-0">
       <div className="flex items-center justify-between gap-3 mb-1">
-        <span className="text-[12px] text-zinc-300 truncate">{label}</span>
-        <span className="text-[12px] font-mono tabular-nums text-zinc-500 shrink-0">{count}</span>
+        <span className="truncate text-[13px] text-[var(--app-text-secondary)]">{label}</span>
+        <span className="shrink-0 text-[13px] tabular-nums text-[var(--app-text-muted)]">{count}</span>
       </div>
-      <div className="h-2 rounded-full bg-zinc-800/70 overflow-hidden">
-        <div className={`h-full rounded-full ${toneClass}`} style={{ width: `${width}%` }} />
+      <div className="h-2 overflow-hidden rounded-sm bg-[var(--app-surface-3)]">
+        <div className={`h-full rounded-sm ${toneClass}`} style={{ width: `${width}%`, ...(color ? { backgroundColor: color } : {}) }} />
       </div>
     </div>
   );

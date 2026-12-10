@@ -82,9 +82,9 @@ describe("P3.0 porcelain contrast contracts", () => {
   });
 
   it("uses selected semantic text and a non-color-only marker for active status pills", () => {
-    expect(filters).toContain("var(--app-selected-text)");
+    expect(filters).toContain("bg-[var(--app-text-primary)] text-[var(--app-bg)]");
     expect(filters).toContain("aria-pressed={isActive}");
-    expect(filters).toContain("✓");
+    expect(filters).not.toContain("✓");
     expect(filters).toContain("focus-visible:ring-2");
   });
 });

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Geist_Mono, Onest } from "next/font/google";
 import { cookies } from "next/headers";
 
 import { AppearanceRuntime } from "@/components/personalization/appearance-runtime";
@@ -16,6 +17,21 @@ import {
 import { DEFAULT_APP_APPEARANCE_PREFERENCES } from "@/lib/personalization/defaults";
 import type { CSSProperties } from "react";
 import "./globals.css";
+import "./obi.css";
+
+// Obi dünyası: tek grotesk. Onest; yumuşak, çok okunaklı ve Türkçe
+// karakterleri özenli (kullanıcı karşılaştırmadan seçti, 2026-11-21).
+const onest = Onest({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-onest",
+  display: "swap",
+});
+
+const geistMono = Geist_Mono({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-geist-mono",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "MediaTracker - Medya Takip Uygulaması",
@@ -48,7 +64,7 @@ export default async function RootLayout({
   return (
     <html
       lang="tr"
-      className="h-full antialiased"
+      className={`h-full antialiased ${onest.variable} ${geistMono.variable}`}
       data-theme={initialAttributes.theme}
       data-theme-source={initialAttributes.themeSource}
       data-theme-selection={initialAttributes.themeSelection.kind === "preset"

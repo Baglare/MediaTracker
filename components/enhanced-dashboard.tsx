@@ -2,7 +2,6 @@
 
 import {
   Activity,
-  BarChart3,
   BookOpen,
   CheckCircle,
   Clock,
@@ -53,68 +52,42 @@ function progressRatio(item: MediaItem): number {
   return item.totalProgress > 0 ? item.currentProgress / item.totalProgress : -1;
 }
 
-function DashboardMetric({
-  label,
-  value,
-  hint,
-  tone = "zinc",
-}: {
-  label: string;
-  value: string | number;
-  hint?: string;
-  tone?: SegmentTone;
-}) {
-  const toneClass =
-    tone === "amber"
-      ? "text-[var(--app-warning)]"
-      : tone === "emerald"
-        ? "text-[var(--app-success)]"
-        : tone === "violet"
-          ? "text-[var(--app-accent-strong)]"
-          : tone === "sky"
-            ? "text-[var(--app-secondary-accent)]"
-            : tone === "rose"
-              ? "text-[var(--app-danger)]"
-              : "text-[var(--app-text-primary)]";
-
-  return (
-    <div className="density-card min-w-0 rounded-xl border border-[var(--app-border-strong)] bg-[var(--app-card-bg)] shadow-sm">
-      <div className="text-[10px] uppercase tracking-[0.14em] text-[var(--app-text-secondary)] font-bold truncate">
-        {label}
-      </div>
-      <div className={`mt-1.5 text-2xl font-bold tabular-nums truncate ${toneClass}`}>
-        {value}
-      </div>
-      {hint && <div className="mt-1 text-[11px] text-[var(--app-text-muted)] truncate">{hint}</div>}
-    </div>
-  );
-}
+const TONE_FILL: Record<SegmentTone, string> = {
+  amber: "bg-[var(--app-warning)]",
+  emerald: "bg-[var(--app-success)]",
+  violet: "bg-[var(--app-accent)]",
+  sky: "bg-[var(--app-secondary-accent)]",
+  rose: "bg-[var(--app-danger)]",
+  zinc: "bg-[var(--app-text-muted)]",
+};
 
 function SectionTitle({
   icon: Icon,
   title,
   count,
   hint,
+  compact = false,
 }: {
   icon: typeof Activity;
   title: string;
   count?: number;
   hint?: string;
+  compact?: boolean;
 }) {
   return (
-    <div className="flex flex-wrap items-end justify-between gap-3 pb-2 border-b border-zinc-800/50">
-      <div className="flex items-center gap-2 min-w-0">
-        <Icon className="w-4 h-4 text-amber-400/80 shrink-0" />
-        <h2 className="text-[15px] font-semibold text-zinc-100 tracking-tight truncate">
-          {title}
-        </h2>
+    <div className={`${compact ? "mb-3.5" : "mb-4"} flex flex-wrap items-center justify-between gap-x-3 gap-y-1`}>
+      <div className="flex min-w-0 items-center gap-2.5">
+        <Icon className="h-[18px] w-[18px] shrink-0 text-[var(--app-text-muted)]" aria-hidden="true" />
+        {compact ? (
+          <h3 className="truncate text-[16px] font-semibold text-[var(--app-text-primary)]">{title}</h3>
+        ) : (
+          <h2 className="truncate text-[20px] font-semibold tracking-[-0.01em] text-[var(--app-text-primary)]">{title}</h2>
+        )}
         {typeof count === "number" && (
-          <span className="text-[11px] font-mono tabular-nums text-zinc-500 px-1.5 py-0.5 rounded-md bg-zinc-900/60 border border-zinc-800/60 shrink-0">
-            {count}
-          </span>
+          <span className="shrink-0 text-[15px] tabular-nums text-[var(--app-text-muted)]">{count}</span>
         )}
       </div>
-      {hint && <span className="text-[11px] text-zinc-500">{hint}</span>}
+      {hint && <span className="text-[13px] text-[var(--app-text-muted)]">{hint}</span>}
     </div>
   );
 }
@@ -134,29 +107,16 @@ function MiniBar({
   color?: string;
   valueUnit?: string;
 }) {
-  const width = total > 0 ? Math.max(value > 0 ? 4 : 0, Math.round((value / total) * 100)) : 0;
-  const toneClass =
-    tone === "emerald"
-      ? "bg-emerald-400"
-      : tone === "violet"
-        ? "bg-violet-400"
-        : tone === "sky"
-          ? "bg-sky-400"
-          : tone === "rose"
-            ? "bg-rose-400"
-            : tone === "zinc"
-              ? "bg-zinc-400"
-              : "bg-amber-400";
-
+  const width = total > 0 ? Math.max(value > 0 ? 3 : 0, Math.round((value / total) * 100)) : 0;
   return (
     <div className="min-w-0">
-      <div className="flex items-center justify-between gap-3 mb-1">
-        <span className="text-xs text-zinc-300 truncate">{label}</span>
-        <span className="text-xs font-mono tabular-nums text-zinc-500 shrink-0">{value}{valueUnit ? ` ${valueUnit}` : ""}</span>
+      <div className="mb-1.5 flex items-baseline justify-between gap-3">
+        <span className="truncate text-[14px] text-[var(--app-text-secondary)]">{label}</span>
+        <span className="shrink-0 text-[13px] tabular-nums text-[var(--app-text-muted)]">{value}{valueUnit ? ` ${valueUnit}` : ""}</span>
       </div>
-      <div className="h-2 rounded-full bg-zinc-800/70 overflow-hidden">
+      <div className="h-2 overflow-hidden rounded-sm bg-[var(--app-surface-3)]">
         <div
-          className={`h-full rounded-full ${color ? "" : toneClass}`}
+          className={`h-full rounded-sm ${color ? "" : TONE_FILL[tone]}`}
           style={{ width: `${width}%`, ...(color ? { backgroundColor: color } : {}) }}
         />
       </div>
@@ -166,13 +126,11 @@ function MiniBar({
 
 function EmptyDashboard() {
   return (
-    <div className="rounded-2xl border border-zinc-800/60 bg-zinc-900/25 px-6 py-16 sm:py-20 text-center">
-      <div className="mx-auto w-16 h-16 rounded-2xl bg-zinc-900 ring-1 ring-zinc-800/80 grid place-items-center mb-4">
-        <LayoutGrid className="w-7 h-7 text-amber-400/80" />
-      </div>
-      <h2 className="text-lg font-semibold text-zinc-100">Dashboard hazır, kütüphane boş</h2>
-      <p className="mt-2 max-w-md mx-auto text-sm text-zinc-500 leading-relaxed">
-        Medya ekledikçe devam ettiklerin, bitirmeye yakın kayıtların, aktivitelerin ve dağılımların burada görünür.
+    <div className="rounded-md border border-dashed border-[var(--app-border-strong)] px-6 py-16 sm:px-10">
+      <LayoutGrid className="h-7 w-7 text-[var(--app-text-muted)]" aria-hidden="true" />
+      <h2 className="obi-display mt-4 text-[40px] text-[var(--app-text-primary)]">Kitaplığın henüz boş.</h2>
+      <p className="mt-3 max-w-[56ch] text-[15px] leading-relaxed text-[var(--app-text-muted)]">
+        Kütüphanem sayfasındaki <strong className="font-semibold text-[var(--app-text-secondary)]">Medya ekle</strong> düğmesiyle ilk eserini ekle ya da Keşfet sayfasından ara. Devam ettiklerin, bitirmeye yakın olanlar ve dağılımlar burada görünür.
       </p>
     </div>
   );
@@ -294,182 +252,186 @@ export default function EnhancedDashboard({
     order: widgetPreference.get(id)?.order ?? Number.MAX_SAFE_INTEGER,
   });
 
+  const worldTotal = worldCounts.east + worldCounts.screen + worldCounts.library + worldCounts.other;
+  const worldSegments = [
+    { key: "east", label: "Doğu", value: worldCounts.east, color: "var(--obi-east)" },
+    { key: "screen", label: "Kadraj", value: worldCounts.screen, color: "var(--obi-screen)" },
+    { key: "arch", label: "Arşiv", value: worldCounts.library, color: "var(--obi-arch)" },
+    { key: "other", label: "Diğer", value: worldCounts.other, color: "var(--obi-other)" },
+  ].filter((segment) => segment.value > 0);
+
+  const detailWidgets = (["recent-activity", "world-distribution", "status-distribution"] as const).filter(isWidgetVisible);
+  const detailOrder = detailWidgets.length > 0
+    ? Math.max(...detailWidgets.map((id) => widgetOrder(id).order))
+    : Number.MAX_SAFE_INTEGER;
+
+  const panelClass = "density-card rounded-md border border-[var(--app-border)] bg-[var(--app-card-bg)]";
+
   return (
-    <div className="grid min-w-0 grid-cols-1 gap-[var(--app-section-gap)] xl:grid-cols-3">
+    <div className="grid min-w-0 grid-cols-1 gap-x-6 gap-y-9 xl:grid-flow-row-dense xl:grid-cols-3">
       {isWidgetVisible("summary") && (
       <section
-        className="app-panel overflow-hidden rounded-2xl border xl:col-span-3"
+        className={`${panelClass} xl:col-span-3`}
         style={widgetOrder("summary")}
         data-dashboard-widget="summary"
+        aria-label="Kitaplık özeti"
       >
-        <div className="p-[var(--app-panel-padding)]">
-          <div className="grid grid-cols-1 xl:grid-cols-[1.2fr_0.8fr] gap-6">
-            <div className="min-w-0">
-              <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-[var(--app-warning)] font-bold">
-                <BarChart3 className="w-4 h-4" />
-                Kütüphane özeti
-              </div>
-              <div className="mt-4 flex flex-col sm:flex-row sm:items-end gap-4">
-                <div>
-                  <div className="text-5xl sm:text-6xl font-bold tracking-tight text-[var(--app-text-primary)] tabular-nums">
-                    {completionPct}%
-                  </div>
-                  <p className="mt-2 text-sm text-[var(--app-text-muted)]">
-                    Tamamlanan oranı · {stats.completedItems} / {stats.totalItems}
-                  </p>
-                </div>
-                <div className="flex-1 min-w-0">
-                  <div className="h-3 rounded-full bg-[var(--app-surface-3)] overflow-hidden ring-1 ring-[var(--app-border)]">
-                    <div
-                      className="h-full rounded-full"
-                      style={{ width: `${completionPct}%`, background: "linear-gradient(90deg, var(--app-warning), var(--app-success), var(--app-secondary-accent))" }}
-                    />
-                  </div>
-                  <div className="mt-3 grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs font-medium text-[var(--app-text-secondary)]">
-                    <span>{stats.inProgressItems} devam</span>
-                    <span>{nearCompletion.length} bitmeye yakın</span>
-                    <span>{stats.logsThisWeek} aktivite / 7 gün</span>
-                  </div>
-                </div>
-              </div>
+        <p className="text-[22px] font-semibold leading-snug tracking-[-0.01em] text-[var(--app-text-primary)] sm:text-[24px]">
+          {stats.totalItems} eser · {stats.completedItems} tamamlandı · {startedOpenItems.length} devam ediyor · {stats.planningItems} planlandı
+        </p>
+        <p className="mt-1.5 text-[14px] text-[var(--app-text-muted)]">
+          Tamamlanan oranı %{completionPct}{ratedItems.length > 0 ? ` · ortalama puan ${averageRating}` : ""} · {nearCompletion.length} eser bitmeye yakın · son 7 günde {stats.logsThisWeek} ilerleme kaydı
+        </p>
+        {worldTotal > 0 && (
+          <div className="mt-5">
+            <div className="obi-split" role="img" aria-label={worldSegments.map((segment) => `${segment.label} ${segment.value}`).join(", ")}>
+              {worldSegments.map((segment) => (
+                <span key={segment.key} style={{ flexGrow: segment.value, background: segment.color }} />
+              ))}
             </div>
-
-            <div className="grid grid-cols-2 gap-3">
-              <DashboardMetric label="Toplam medya" value={stats.totalItems} tone="amber" />
-              <DashboardMetric label="Devam eden" value={startedOpenItems.length} tone="violet" />
-              <DashboardMetric label="Tamamlanan" value={stats.completedItems} tone="emerald" />
-              <DashboardMetric label="Planlanan" value={stats.planningItems} tone="sky" />
-              <DashboardMetric label="Son 7 gün" value={stats.logsThisWeek} hint="aktivite" />
-              <DashboardMetric label="Ortalama puan" value={averageRating} tone="amber" />
-            </div>
+            <ul className="mt-2.5 flex flex-wrap gap-x-5 gap-y-1 text-[13px] text-[var(--app-text-secondary)] font-bold">
+              {worldSegments.map((segment) => (
+                <li key={segment.key} className="flex items-center gap-2">
+                  <span aria-hidden="true" className="h-2.5 w-2.5 rounded-[2px]" style={{ background: segment.color }} />
+                  {segment.label}
+                  <span className="tabular-nums text-[var(--app-text-muted)]">{segment.value}</span>
+                </li>
+              ))}
+            </ul>
           </div>
-        </div>
+        )}
       </section>
       )}
 
-      <div className="contents">
-        <div className="contents">
-          {isWidgetVisible("continue") && startedOpenItems.length > 0 && (
-            <section
-              className="space-y-3 xl:col-span-2"
-              style={widgetOrder("continue")}
-              data-dashboard-widget="continue"
-            >
-              <SectionTitle icon={PlayCircle} title="Devam Ettiklerin" count={startedOpenItems.length} hint="Son aktiviteye göre" />
-              <div className="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-4 items-start">
-                {startedOpenItems.slice(0, 6).map((item) => renderCard(item, `continue-${item.id}`))}
-              </div>
-            </section>
-          )}
+      {isWidgetVisible("continue") && startedOpenItems.length > 0 && (
+        <section
+          className="min-w-0 xl:col-span-3"
+          style={widgetOrder("continue")}
+          data-dashboard-widget="continue"
+        >
+          <SectionTitle icon={PlayCircle} title="Devam ediyor" count={startedOpenItems.length} hint="Son ilerlemene göre" />
+          <div className="obi-shelf">
+            {startedOpenItems.slice(0, 12).map((item) => renderCard(item, `continue-${item.id}`))}
+          </div>
+        </section>
+      )}
 
-          {isWidgetVisible("near-completion") && nearCompletion.length > 0 && (
-            <section
-              className="space-y-3 xl:col-span-2"
-              style={widgetOrder("near-completion")}
-              data-dashboard-widget="near-completion"
-            >
-              <SectionTitle icon={CheckCircle} title="Bitirmeye Yakın" count={nearCompletion.length} hint="%75 ve üzeri" />
-              <div className="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-4 items-start">
-                {nearCompletion.slice(0, 6).map((item) => renderCard(item, `near-${item.id}`))}
-              </div>
-            </section>
-          )}
+      {isWidgetVisible("near-completion") && nearCompletion.length > 0 && (
+        <section
+          className="min-w-0 xl:col-span-3"
+          style={widgetOrder("near-completion")}
+          data-dashboard-widget="near-completion"
+        >
+          <SectionTitle icon={CheckCircle} title="Bitirmeye yakın" count={nearCompletion.length} hint="%75 ve üzeri" />
+          <div className="obi-shelf">
+            {nearCompletion.slice(0, 12).map((item) => renderCard(item, `near-${item.id}`))}
+          </div>
+        </section>
+      )}
 
-          {isWidgetVisible("high-rated") && highRated.length > 0 && (
-            <section
-              className="space-y-3 xl:col-span-2"
-              style={widgetOrder("high-rated")}
-              data-dashboard-widget="high-rated"
-            >
-              <SectionTitle icon={Star} title="Puanı Yüksekler" count={highRated.length} hint="En yüksek puanlar" />
-              <div className="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-4 items-start">
-                {highRated.map((item) => renderCard(item, `rated-${item.id}`))}
-              </div>
-            </section>
-          )}
-        </div>
+      {isWidgetVisible("high-rated") && highRated.length > 0 && (
+        <section
+          className="min-w-0 xl:col-span-3"
+          style={widgetOrder("high-rated")}
+          data-dashboard-widget="high-rated"
+        >
+          <SectionTitle icon={Star} title="Puanı yüksekler" count={highRated.length} hint="En yüksek puanların" />
+          <div className="obi-shelf">
+            {highRated.map((item) => renderCard(item, `rated-${item.id}`))}
+          </div>
+        </section>
+      )}
 
-        <div className="contents">
-          {isWidgetVisible("recent-activity") && (
-          <section
-            className="density-card rounded-2xl border border-zinc-800/60 bg-zinc-900/30 xl:col-span-1"
-            style={widgetOrder("recent-activity")}
-            data-dashboard-widget="recent-activity"
-          >
-            <SectionTitle icon={Activity} title="Son Aktiviteler" count={recentLogs.length} />
-            {recentLogs.length === 0 ? (
-              <p className="mt-4 text-sm text-zinc-500">Henüz aktivite kaydı yok.</p>
-            ) : (
-              <div className="mt-4 divide-y divide-zinc-800/60">
-                {recentLogs.map((log) => (
-                  <div key={log.id} className="py-3 min-w-0">
-                    <div className="flex items-start justify-between gap-3">
+      {isWidgetVisible("favorite-showcase") && favoritePick.length > 0 && (
+        <section
+          className="min-w-0 xl:col-span-3"
+          style={widgetOrder("favorite-showcase")}
+          data-dashboard-widget="favorite-showcase"
+        >
+          <SectionTitle icon={Heart} title="Favorilerden seçki" count={favoritePick.length} />
+          <div className="obi-shelf">
+            {favoritePick.map((item) => renderCard(item, `favorite-${item.id}`))}
+          </div>
+        </section>
+      )}
+
+      {detailWidgets.length > 0 && (
+        // Obi: üç ayrı panel kutusu yerine tek, sakin bir "Ayrıntılar" bölümü.
+        // Her sütun kendi widget kimliğini, görünürlüğünü ve sırasını korur;
+        // sütunlar yalnız kılçizgiyle ayrılır.
+        <section
+          className="min-w-0 border-t border-[var(--app-border)] pt-7 xl:col-span-3"
+          style={{ order: detailOrder }}
+          aria-label="Ayrıntılar"
+        >
+          <h2 className="mb-5 text-[20px] font-semibold tracking-[-0.01em] text-[var(--app-text-primary)]">Ayrıntılar</h2>
+          <div className="grid grid-cols-1 gap-y-8 md:grid-cols-2 md:gap-x-10 xl:grid-cols-3 xl:gap-x-0 xl:divide-x xl:divide-[var(--app-border)]">
+            {isWidgetVisible("recent-activity") && (
+            <div
+              className="min-w-0 xl:px-8 xl:first:pl-0 xl:last:pr-0"
+              style={widgetOrder("recent-activity")}
+              data-dashboard-widget="recent-activity"
+            >
+              <SectionTitle icon={Activity} title="Son aktiviteler" count={recentLogs.length} compact />
+              {recentLogs.length === 0 ? (
+                <p className="text-[14px] leading-relaxed text-[var(--app-text-muted)]">Henüz aktivite kaydı yok. Bir karttaki +1 düğmesine basınca burada görünür.</p>
+              ) : (
+                <ol className="divide-y divide-[var(--app-border)]">
+                  {recentLogs.map((log) => (
+                    <li key={log.id} className="flex min-w-0 items-start justify-between gap-3 py-2.5 first:pt-0">
                       <div className="min-w-0">
-                        <p className="text-sm font-medium text-zinc-100 truncate">{log.mediaTitle}</p>
-                        <p className="mt-1 text-xs text-zinc-500">
-                          <span className="text-zinc-300">{formatProgressLogAction(log)}</span>
-                          <span className="mx-1.5 text-zinc-700">•</span>
+                        <p className="truncate text-[14px] font-medium text-[var(--app-text-primary)]">{log.mediaTitle}</p>
+                        <p className="mt-0.5 truncate text-[13px] text-[var(--app-text-muted)]">
+                          <span className="text-[var(--app-text-secondary)]">{formatProgressLogAction(log)}</span>
+                          {" · "}
                           {formatProgressLogDetail(log)}
                         </p>
                       </div>
-                      <span className="text-[10px] text-zinc-600 tabular-nums shrink-0">
+                      <span className="shrink-0 text-[12px] tabular-nums text-[var(--app-text-muted)]">
                         {formatProgressLogDateTime(log.createdAt)}
                       </span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
-          </section>
-          )}
-
-          {isWidgetVisible("world-distribution") && (
-          <section
-            className="density-card rounded-2xl border border-zinc-800/60 bg-zinc-900/30 xl:col-span-1"
-            style={widgetOrder("world-distribution")}
-            data-dashboard-widget="world-distribution"
-          >
-            <SectionTitle icon={BookOpen} title="Kütüphane dünya dağılımı" count={stats.totalItems} hint="Medya adedi" />
-            <div className="mt-4 space-y-3">
-              <MiniBar label="Doğu" value={worldCounts.east} total={stats.totalItems} tone="rose" valueUnit="medya" />
-              <MiniBar label="Kadraj" value={worldCounts.screen} total={stats.totalItems} tone="violet" valueUnit="medya" />
-              <MiniBar label="Arşiv" value={worldCounts.library} total={stats.totalItems} tone="emerald" valueUnit="medya" />
-              {worldCounts.other > 0 && (
-                <MiniBar label="Diğer" value={worldCounts.other} total={stats.totalItems} tone="zinc" valueUnit="medya" />
+                    </li>
+                  ))}
+                </ol>
               )}
             </div>
-          </section>
-          )}
+            )}
 
-          {isWidgetVisible("status-distribution") && (
-          <section
-            className="density-card rounded-2xl border border-zinc-800/60 bg-zinc-900/30 xl:col-span-1"
-            style={widgetOrder("status-distribution")}
-            data-dashboard-widget="status-distribution"
-          >
-            <SectionTitle icon={Clock} title="Durum Dağılımı" count={stats.totalItems} />
-            <div className="mt-4 space-y-3">
-              {statusRows.map((row) => (
-                <MiniBar key={row.label} label={row.label} value={row.value} total={stats.totalItems} color={row.color} />
-              ))}
-            </div>
-          </section>
-          )}
-
-          {isWidgetVisible("favorite-showcase") && favoritePick.length > 0 && (
-            <section
-              className="space-y-3 xl:col-span-1"
-              style={widgetOrder("favorite-showcase")}
-              data-dashboard-widget="favorite-showcase"
+            {isWidgetVisible("world-distribution") && (
+            <div
+              className="min-w-0 xl:px-8 xl:first:pl-0 xl:last:pr-0"
+              style={widgetOrder("world-distribution")}
+              data-dashboard-widget="world-distribution"
             >
-              <SectionTitle icon={Heart} title="Favorilerden Seçki" count={favoritePick.length} />
-              <div className="grid grid-cols-1 gap-4 items-start">
-                {favoritePick.map((item) => renderCard(item, `favorite-${item.id}`))}
+              <SectionTitle icon={BookOpen} title="Kütüphane dünya dağılımı" count={stats.totalItems} hint="Medya adedi" compact />
+              <div className="space-y-3.5">
+                <MiniBar label="Doğu · anime, manga, novel" value={worldCounts.east} total={stats.totalItems} color="var(--obi-east)" valueUnit="medya" />
+                <MiniBar label="Kadraj · film, dizi" value={worldCounts.screen} total={stats.totalItems} color="var(--obi-screen)" valueUnit="medya" />
+                <MiniBar label="Arşiv · kitap" value={worldCounts.library} total={stats.totalItems} color="var(--obi-arch)" valueUnit="medya" />
+                {worldCounts.other > 0 && (
+                  <MiniBar label="Diğer" value={worldCounts.other} total={stats.totalItems} tone="zinc" valueUnit="medya" />
+                )}
               </div>
-            </section>
-          )}
-        </div>
-      </div>
+            </div>
+            )}
+
+            {isWidgetVisible("status-distribution") && (
+            <div
+              className="min-w-0 xl:px-8 xl:first:pl-0 xl:last:pr-0"
+              style={widgetOrder("status-distribution")}
+              data-dashboard-widget="status-distribution"
+            >
+              <SectionTitle icon={Clock} title="Durum dağılımı" count={stats.totalItems} compact />
+              <div className="space-y-3.5">
+                {statusRows.map((row) => (
+                  <MiniBar key={row.label} label={row.label} value={row.value} total={stats.totalItems} color={row.color} />
+                ))}
+              </div>
+            </div>
+            )}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

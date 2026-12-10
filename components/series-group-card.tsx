@@ -13,11 +13,11 @@
 import Image from "next/image";
 import { useState } from "react";
 import { ChevronDown, ChevronUp, Layers, Plus, Pencil } from "lucide-react";
-import { MediaItem } from "@/lib/types";
+import { MediaItem, withMediaClassification } from "@/lib/types";
 import { MediaItemGroup } from "@/lib/series-group";
 import { getProgressLabel } from "@/lib/progress";
 import MediaCard from "@/components/media-card";
-import { MediaClassificationBadges, resolveThemeAccent } from "@/components/theme-accent";
+import { MediaClassificationBadges } from "@/components/theme-accent";
 
 interface SeriesGroupCardProps {
   group: MediaItemGroup;
@@ -182,14 +182,6 @@ export default function SeriesGroupCard({
   const ongoingLabel = ongoing ? describeOngoingLabel(ongoing) : null;
   const ongoingProgressLabel = ongoing ? getProgressLabel(ongoing.type) : "";
 
-  // Grup tek bir Doğu ailesinden mi (hepsi anime / hepsi manga / hepsi novel)?
-  // Öyleyse sol kenar accent + küçük rozet themeden tonlanır. Karışıksa fallback violet.
-  const accents = items.map(resolveThemeAccent);
-  const firstFamily = accents[0]?.family ?? null;
-  const sameEastFamily =
-    firstFamily !== null && accents.every((a) => a.family === firstFamily);
-  const groupAccent = sameEastFamily ? accents[0]?.accent ?? null : null;
-
   // Grup seviyesinde "Sezon/Parça Ekle" — temsilci olarak ilk item kullanılır
   // (TVmaze season grupları için hepsi aynı showId'yi paylaşır).
   const representative = items[0];
@@ -199,190 +191,84 @@ export default function SeriesGroupCard({
   const canAddAtGroupLevel =
     !!groupRelated?.canAdd && !!onAddRelatedParts && !!representative;
 
-  // Accent palet: Doğu ailesi varsa tema rengi; aksi halde violet/fuchsia fallback.
-  // R3: tek bir yerden okunsun diye class'ları burada topluyoruz.
-  const palette = groupAccent
-    ? {
-        topStrip: groupAccent.groupSideGradient, // "from-x to-y"
-        progressBar: groupAccent.groupSideGradient,
-        ringBorder: "border-amber-500/30",
-        ringHover: "hover:border-amber-500/40",
-        ringOpen: "border-amber-500/45 ring-amber-500/15",
-        bgGradient: "from-amber-500/[0.05]",
-        seriBadge:
-          "bg-amber-500/15 text-amber-200 ring-1 ring-amber-500/30",
-        addBtn:
-          "bg-amber-500/15 text-amber-200 ring-1 ring-amber-500/30 hover:bg-amber-500/25",
-        editBtn:
-          "bg-zinc-800/70 text-zinc-300 ring-1 ring-zinc-700/60 hover:bg-zinc-700/70",
-        partCountBadge: "bg-black/70 text-amber-200 ring-1 ring-amber-500/30",
-        innerDivider: "border-amber-500/15",
-        innerBg: "bg-zinc-950/40",
-        innerLine: "bg-amber-500/20",
-        addChildBtn:
-          "border-amber-500/30 text-amber-200 hover:bg-amber-500/10",
-      }
-    : {
-        // R12: Doğu ailesi dışındaki gruplar (karışık veya tek aile değil)
-        // için fallback artık world tokenlarından besleniyor. Aktif dünya
-        // "Tümü" iken --w-primary nötr zinc-400 olduğundan kart sessiz kalır;
-        // Kadraj/Arşiv'de hafifçe o dünyanın tonuna çekilir. Tailwind 4 JIT
-        // arbitrary-value (color-mix) sınıflarını yakalar.
-        topStrip:
-          "from-[color-mix(in_srgb,var(--w-primary)_70%,transparent)] to-[color-mix(in_srgb,var(--w-secondary)_40%,transparent)]",
-        progressBar:
-          "from-[var(--w-primary)] to-[var(--w-primary-strong)]",
-        ringBorder: "border-zinc-800/60",
-        ringHover:
-          "hover:border-[color-mix(in_srgb,var(--w-primary)_30%,transparent)]",
-        ringOpen:
-          "border-[color-mix(in_srgb,var(--w-primary)_40%,transparent)] ring-[color-mix(in_srgb,var(--w-primary)_20%,transparent)]",
-        bgGradient:
-          "from-[color-mix(in_srgb,var(--w-primary)_4%,transparent)]",
-        seriBadge:
-          "bg-[var(--w-soft)] text-[var(--w-primary-strong)] ring-1 ring-[color-mix(in_srgb,var(--w-primary)_30%,transparent)]",
-        addBtn:
-          "bg-[var(--w-soft)] text-[var(--w-primary-strong)] ring-1 ring-[color-mix(in_srgb,var(--w-primary)_30%,transparent)] hover:bg-[color-mix(in_srgb,var(--w-primary)_22%,transparent)]",
-        editBtn:
-          "bg-zinc-800/70 text-zinc-300 ring-1 ring-zinc-700/60 hover:bg-zinc-700/70",
-        partCountBadge:
-          "bg-black/70 text-[var(--w-primary-strong)] ring-1 ring-[color-mix(in_srgb,var(--w-primary)_30%,transparent)]",
-        innerDivider:
-          "border-[color-mix(in_srgb,var(--w-primary)_15%,transparent)]",
-        innerBg: "bg-zinc-950/40",
-        innerLine:
-          "bg-[color-mix(in_srgb,var(--w-primary)_20%,transparent)]",
-        addChildBtn:
-          "border-[color-mix(in_srgb,var(--w-primary)_30%,transparent)] text-[var(--w-primary-strong)] hover:bg-[var(--w-soft)]",
-      };
+  // Obi: grup kartı düz yüzeydir; dünya rengi kapağın altındaki kuşakta.
+  const groupTheme = representative ? withMediaClassification(representative).theme : null;
+  const obiClass =
+    groupTheme === "east" ? "obi-east" : groupTheme === "screen" ? "obi-screen" : groupTheme === "library" ? "obi-arch" : "obi-other";
+  const secondaryButton =
+    "inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-md border border-[var(--app-border-strong)] px-3 text-[14px] font-medium text-[var(--app-text-secondary)] transition-colors hover:bg-[var(--app-hover)] hover:text-[var(--app-text-primary)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]";
 
   return (
     <div
-      className={`expandable-title-card relative rounded-2xl border bg-gradient-to-b ${palette.bgGradient} to-zinc-900/60 ring-1 transition-colors overflow-hidden ${
-        open
-          ? `${palette.ringOpen}`
-          : `${palette.ringBorder} ring-transparent ${palette.ringHover}`
-      }`}
+      className={`expandable-title-card ${obiClass} relative overflow-hidden rounded-md border bg-[var(--app-card-bg)] transition-colors ${
+        open ? "border-[var(--app-border-strong)]" : "border-[var(--app-border)] hover:border-[var(--app-border-strong)]"
+      } ${open ? "md:col-span-2 2xl:col-span-3" : ""}`}
     >
-      {/* Üst accent şeridi — "featured collection" hissi.
-          R6: opacity hafifletildi ki grid içinde diğer kartları bastırmasın. */}
-      <div
-        aria-hidden="true"
-        className={`absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r ${palette.topStrip} opacity-60`}
-      />
-
-      {/* HEADER — toggle alanı + sağda kompakt progress paneli */}
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        // R20: Mobilde header iki satır gride düşer — cover+orta üstte,
-        // ilerleme/chev alt satırda tam genişlikte. sm+'da eski 3 kolonlu
-        // yatay diziliş aynen korunur.
-        className="w-full grid grid-cols-[auto_1fr] sm:grid-cols-[auto_1fr_auto] gap-3 sm:gap-4 p-3 sm:p-5 text-left hover:bg-zinc-900/30 transition-colors cursor-pointer"
+        className="grid w-full cursor-pointer grid-cols-[auto_1fr] gap-4 p-3 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--app-focus)] sm:grid-cols-[auto_1fr_auto] sm:p-4"
         aria-expanded={open}
       >
-        {/* Cover — biraz daha belirgin (20x28) */}
-        <div className="relative w-20 h-28 rounded-lg overflow-hidden flex-shrink-0 ring-1 ring-zinc-800 shadow-md shadow-black/30">
+        <div className="relative h-36 w-24 shrink-0 overflow-hidden rounded bg-[var(--app-surface-3)]">
           {cover ? (
-            <Image
-              src={cover}
-              alt={title}
-              fill
-              unoptimized
-              className="object-cover"
-            />
+            <Image src={cover} alt="" fill unoptimized sizes="96px" className="object-cover" />
           ) : (
-            <div className="w-full h-full bg-zinc-800 flex items-center justify-center">
-              <Layers className="w-6 h-6 text-zinc-600" />
+            <div className="grid h-full w-full place-items-center">
+              <Layers className="h-6 w-6 text-[var(--app-text-muted)]" />
             </div>
           )}
-          {/* Parça sayısı rozeti */}
-          <span
-            className={`absolute bottom-1 right-1 text-[10px] font-semibold px-1.5 py-0.5 rounded-md ${palette.partCountBadge}`}
-          >
-            {total}
+          <span className="obi-band absolute inset-x-0 bottom-0 px-2 py-1.5 text-[12px] font-semibold leading-none">
+            Seri · {total}
           </span>
         </div>
 
-        {/* Orta: badges + title + meta + devam */}
-        <div className="min-w-0 flex flex-col gap-1.5">
-          <div className="flex items-center gap-2 flex-wrap">
-            <span
-              className={`inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wide px-2 py-0.5 rounded-md ${palette.seriBadge}`}
-            >
-              <Layers className="w-3 h-3" />
-              Seri
-            </span>
-            {sameType && (
-              <MediaClassificationBadges item={group.items[0]} compact />
-            )}
-          </div>
-
-          <h3 className="expandable-card-title min-h-[2.5rem] font-semibold text-zinc-50 text-base sm:text-[17px] leading-tight tracking-tight">
+        <div className="flex min-w-0 flex-col gap-1.5">
+          <h3 className="expandable-card-title min-h-[2.5rem] text-[18px] font-semibold leading-tight tracking-[-0.01em] text-[var(--app-text-primary)]">
             {title}
           </h3>
-
-          <div className="flex items-center gap-1.5 flex-wrap text-[11px] text-zinc-500">
-            <span>
-              <span className="text-zinc-200 font-medium tabular-nums">{total}</span> {partsLabel}
-            </span>
-            <span className="text-zinc-700">·</span>
-            <span>
-              <span className="text-emerald-400 font-medium tabular-nums">{completed}</span> tamamlandı
-            </span>
+          <p className="flex flex-wrap items-center gap-x-1.5 text-[13px] text-[var(--app-text-muted)]">
+            <span><span className="font-semibold tabular-nums text-[var(--app-text-secondary)]">{total}</span> {partsLabel}</span>
+            <span aria-hidden="true">·</span>
+            <span><span className="font-semibold tabular-nums text-[var(--app-success)]">{completed}</span> tamamlandı</span>
             {unitTotal > 0 && (
               <>
-                <span className="text-zinc-700">·</span>
-                <span className="font-mono text-zinc-400 tabular-nums">
-                  {unitCurrent}/{unitTotal}
-                </span>
+                <span aria-hidden="true">·</span>
+                <span className="tabular-nums">{unitCurrent}/{unitTotal}</span>
               </>
             )}
-          </div>
-
+          </p>
+          {sameType && <MediaClassificationBadges item={group.items[0]} compact />}
           {ongoingLabel && completed < total && (
-            <div className="text-[11.5px] text-zinc-400">
-              <span className="text-zinc-500">Devam: </span>
-              <span className="text-blue-300/90 font-medium">{ongoingLabel}</span>
+            <p className="text-[13px] text-[var(--app-text-muted)]">
+              Devam: <span className="font-medium text-[var(--app-text-primary)]">{ongoingLabel}</span>
               {ongoing && ongoing.totalProgress > 0 && (
-                <span className="text-zinc-500 ml-1 font-mono tabular-nums">
+                <span className="ml-1 tabular-nums">
                   ({ongoing.currentProgress}/{ongoing.totalProgress} {ongoingProgressLabel})
                 </span>
               )}
-            </div>
+            </p>
           )}
         </div>
 
-        {/* Sağ: kompakt progress + chevron.
-            R20: Mobilde col-span-2 ile alt satıra düşer ve yatay diziliş alır
-            (chevron sağda, progress bar sola yayılır). sm+'da eski dikey
-            sağ kolon davranışı korunur. */}
-        <div className="col-span-2 sm:col-span-1 flex flex-row-reverse sm:flex-col items-center sm:items-end justify-between gap-3 sm:gap-2 sm:min-w-[110px]">
-          <div className="flex items-center text-zinc-500">
-            {open ? <ChevronUp className="w-5 h-5" /> : <ChevronDown className="w-5 h-5" />}
-          </div>
-          <div className="w-full">
-            <div className="flex items-baseline justify-between mb-1">
-              <span className="text-[10px] uppercase tracking-[0.12em] text-zinc-500 font-semibold">
-                İlerleme
-              </span>
-              <span className="text-sm font-semibold text-zinc-100 tabular-nums">
-                {percent}%
-              </span>
+        <div className="col-span-2 flex items-center justify-between gap-3 sm:col-span-1 sm:min-w-[120px] sm:flex-col sm:items-end">
+          <div className="w-full flex-1 sm:flex-none">
+            <div className="mb-1.5 flex items-baseline justify-between gap-2">
+              <span className="text-[13px] text-[var(--app-text-muted)]">İlerleme</span>
+              <span className="text-[15px] font-semibold tabular-nums text-[var(--app-text-primary)]">%{percent}</span>
             </div>
-            <div className="h-1.5 bg-zinc-800 rounded-full overflow-hidden">
-              <div
-                className={`h-full rounded-full bg-gradient-to-r ${palette.progressBar} transition-all duration-500 ease-out`}
-                style={{ width: `${percent}%` }}
-              />
+            <div className="h-1.5 overflow-hidden rounded-sm bg-[var(--app-surface-3)]">
+              <div className="obi-band h-full transition-[width] duration-500 ease-out" style={{ width: `${percent}%` }} />
             </div>
           </div>
+          <span className="text-[var(--app-text-muted)]">
+            {open ? <ChevronUp className="h-5 w-5" /> : <ChevronDown className="h-5 w-5" />}
+          </span>
         </div>
       </button>
 
-      {/* Grup seviyesi aksiyonlar */}
       {(canAddAtGroupLevel || (onOpenGroupEdit && representative)) && (
-        <div className="px-4 sm:px-5 pb-3 -mt-1 flex items-center gap-2 flex-wrap">
+        <div className="-mt-1 flex flex-wrap items-center gap-2 px-3 pb-3 sm:px-4">
           {canAddAtGroupLevel && (
             <button
               type="button"
@@ -392,9 +278,9 @@ export default function SeriesGroupCard({
                   onAddRelatedParts(representative);
                 }
               }}
-              className={`inline-flex items-center gap-1 px-3 h-8 sm:px-2.5 sm:h-auto sm:py-1 rounded-lg text-[11px] font-medium transition-colors cursor-pointer ${palette.addBtn}`}
+              className={secondaryButton}
             >
-              <Plus className="w-3 h-3" />
+              <Plus className="h-4 w-4" />
               {groupRelated?.label ?? "Sezon Ekle"}
             </button>
           )}
@@ -406,9 +292,9 @@ export default function SeriesGroupCard({
                 onOpenGroupEdit(representative);
               }}
               title="Grup başlığını düzenle"
-              className={`inline-flex items-center gap-1 px-3 h-8 sm:px-2.5 sm:h-auto sm:py-1 rounded-lg text-[11px] font-medium transition-colors cursor-pointer ${palette.editBtn}`}
+              className={secondaryButton}
             >
-              <Pencil className="w-3 h-3" />
+              <Pencil className="h-3.5 w-3.5" />
               Grubu Düzenle
             </button>
           )}
@@ -416,37 +302,28 @@ export default function SeriesGroupCard({
       )}
 
       {open && (
-        <div className={`border-t ${palette.innerDivider} ${palette.innerBg} rounded-b-2xl`}>
-          <div className="relative pl-4 pr-3 py-4 sm:pl-5 sm:pr-4 sm:py-5 space-y-3">
-            {/* Soldaki ince hiyerarşi çizgisi — child'ların bağlı olduğunu gösterir */}
-            <div
-              className={`pointer-events-none absolute left-2 top-4 bottom-4 w-px ${palette.innerLine}`}
-              aria-hidden="true"
-            />
+        <div className="border-t border-[var(--app-border)] bg-[var(--app-surface-1)] p-3 sm:p-4">
+          <div className="obi-grid">
             {items.map((child) => {
               const related = resolveRelatedAction?.(child);
               return (
-                <div key={child.id} className="relative pl-3">
-                  <MediaCard
-                    item={child}
-                    onIncrement={onIncrement}
-                    onComplete={onComplete}
-                    onEdit={onEdit}
-                    onDelete={onDelete}
-                    onToggleFavorite={onToggleFavorite}
-                    onOpenDetail={onOpenDetail}
-                    onAddRelatedParts={onAddRelatedParts}
-                    relatedPartsLabel={related?.label}
-                    canAddRelatedParts={related?.canAdd ?? false}
-                    onOpenGroupEdit={onOpenGroupEdit}
-                    onUpdateRating={onUpdateRating}
-                  />
-                </div>
+                <MediaCard
+                  key={child.id}
+                  item={child}
+                  onIncrement={onIncrement}
+                  onComplete={onComplete}
+                  onEdit={onEdit}
+                  onDelete={onDelete}
+                  onToggleFavorite={onToggleFavorite}
+                  onOpenDetail={onOpenDetail}
+                  onAddRelatedParts={onAddRelatedParts}
+                  relatedPartsLabel={related?.label}
+                  canAddRelatedParts={related?.canAdd ?? false}
+                  onOpenGroupEdit={onOpenGroupEdit}
+                  onUpdateRating={onUpdateRating}
+                />
               );
             })}
-
-            {/* Expanded içinde de bir "Sezon/Parça Ekle" affordance'ı bırakıyoruz —
-                referans tasarımda dashed ghost slot olarak görünüyor. Aynı handler. */}
             {canAddAtGroupLevel && (
               <button
                 type="button"
@@ -455,9 +332,9 @@ export default function SeriesGroupCard({
                     onAddRelatedParts(representative);
                   }
                 }}
-                className={`w-full flex items-center justify-center gap-2 py-3 rounded-xl border border-dashed text-xs font-medium transition-colors cursor-pointer ${palette.addChildBtn}`}
+                className="flex min-h-[220px] cursor-pointer flex-col items-center justify-center gap-2 rounded-md border border-dashed border-[var(--app-border-strong)] text-[14px] font-medium text-[var(--app-text-secondary)] transition-colors hover:bg-[var(--app-hover)] hover:text-[var(--app-text-primary)]"
               >
-                <Plus className="w-3.5 h-3.5" />
+                <Plus className="h-5 w-5" />
                 <span>{groupRelated?.label ?? "Sezon / Parça Ekle"}</span>
               </button>
             )}

@@ -1221,7 +1221,7 @@ export default function RightRail({
 
   return (
     <aside
-      className="app-panel hidden xl:flex sticky top-0 h-screen w-[18rem] shrink-0 flex-col gap-[var(--app-control-gap)] border-l px-[var(--app-panel-padding)] py-5 overflow-y-auto shadow-none"
+      className="app-panel hidden 2xl:flex sticky top-0 h-screen w-[18rem] shrink-0 flex-col gap-[var(--app-control-gap)] border-l px-[var(--app-panel-padding)] py-5 overflow-y-auto shadow-none"
       aria-label="Sağ panel"
     >
       <div className="flex items-center justify-between gap-2 px-1">

@@ -63,10 +63,24 @@ export interface AppNavigationItem {
 
 export const APP_NAVIGATION_SECTION_LABELS: Record<AppNavigationSection, string> = {
   general: "Genel",
-  social: "Sosyal",
-  personal: "Kişisel",
-  assistants: "Yardımcılar",
+  social: "Topluluk",
+  personal: "Koleksiyon",
+  assistants: "Araçlar",
 };
+
+// Obi yeniden tasarımı: ilk bakışta yalnız bu beş hedef görünür; geri kalan
+// hedefler "Daha fazla" altında bölümleriyle katlanır. Rotalar değişmez.
+export const PRIMARY_NAVIGATION_IDS: readonly AppNavigationId[] = [
+  "dashboard",
+  "library",
+  "discover",
+  "calendar",
+  "profile",
+] as const;
+
+export function isPrimaryNavigationItem(item: AppNavigationItem): boolean {
+  return PRIMARY_NAVIGATION_IDS.includes(item.id);
+}
 
 export function dashboardTabHref(tab: DashboardTabId): string {
   return `/?tab=${tab}`;
@@ -91,7 +105,7 @@ function dashboardItem(
 }
 
 export const APP_NAVIGATION_ITEMS: readonly AppNavigationItem[] = [
-  dashboardItem("dashboard", "Dashboard", LayoutDashboard, "general"),
+  dashboardItem("dashboard", "Ana sayfa", LayoutDashboard, "general"),
   dashboardItem("library", "Kütüphanem", Library, "general"),
   dashboardItem("discover", "Keşfet", Compass, "general"),
   dashboardItem("calendar", "Takvim", Calendar, "general"),
