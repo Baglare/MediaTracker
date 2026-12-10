@@ -290,8 +290,8 @@ function main() {
   const pkg = JSON.parse(readFileSync("package.json", "utf8"));
   const lock = JSON.parse(readFileSync("package-lock.json", "utf8"));
   requireContract(pkg.engines.node === "24.x" && lock.lockfileVersion === 3
-    && lock.packages[""].engines.node === "24.x" && pkg.dependencies.next === "16.3.8"
-    && lock.packages["node_modules/next"].version === "16.3.8", "Node/Next/lock baseline changed; review CI contract");
+    && lock.packages[""].engines.node === "24.x" && pkg.dependencies.next === "16.5.1"
+    && lock.packages["node_modules/next"].version === "16.5.1", "Node/Next/lock baseline changed; review CI contract");
   const npmVersion = execFileSync(process.platform === "win32" ? "cmd.exe" : "npm",
     process.platform === "win32" ? ["/d", "/s", "/c", "npm --version"] : ["--version"], { encoding: "utf8" }).trim();
   requireContract(npmVersion.split(".")[0] === "11", "npm 11.x required");

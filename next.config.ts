@@ -5,7 +5,7 @@ const backendProvider = resolveBackendProvider(process.env.BACKEND_PROVIDER, pro
 const nextConfig: NextConfig = {
   output: 'standalone',
   cacheMaxMemorySize: backendProvider === 'native' ? 16 * 1024 * 1024 : undefined,
-  // Installed Next 16.3.8 optimizer supports these resource controls. Keep
+  // Installed Next 16.5.1 optimizer supports these resource controls. Keep
   // fallback defaults; native hosting must not decode the default 268M pixels.
   experimental: backendProvider === 'native' ? { imgOptConcurrency: 1, imgOptOperationCache: false,
     imgOptMaxInputPixels: 16_777_216, imgOptSequentialRead: true, imgOptTimeoutInSeconds: 5 } : {},

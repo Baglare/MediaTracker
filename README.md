@@ -154,7 +154,7 @@ Ayrıntılı sıra ve sonraki aşamalar: [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
 ## Teknoloji
 
-- Next.js `16.3.8`
+- Next.js `16.5.1`
 - React `19.2.4`
 - TypeScript
 - Tailwind CSS 4
