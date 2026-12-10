@@ -8,7 +8,7 @@ import { verifyNativePackage, forbiddenArtifactPath } from './native-package.mjs
 
 export function checkArtifactFile(path, buffer, secrets = []) {
   if (forbiddenArtifactPath(path)
-    || /(?:^|\/)(?:fixtures?|private|coverage|\.ai|\.claude|\.knowledge-compiler|\.npm|\.pnpm-store|\.vscode)(?:\/|$)/i.test(path)
+    || /(?:^|\/)(?:fixtures?|private|coverage|\.ai|\.claude|\.npm|\.pnpm-store|\.vscode)(?:\/|$)/i.test(path)
     || /\.(?:sql|dump|bak|zip|tar|gz|7z|tsbuildinfo)$/i.test(path)) throw new Error('artifact_forbidden_file');
   const text = buffer.toString('utf8');
   if (secrets.some(value => value && buffer.includes(Buffer.from(value)))

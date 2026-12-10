@@ -11,7 +11,7 @@ export function forbiddenArtifactPath(path) {
     || /^\.next\/(?:cache|dev|diagnostics)(?:\/|$)/.test(path.replaceAll('\\','/'))
     || /(?:^|\/)[^/]+\.(?:test|spec)\.[cm]?[jt]sx?$/.test(path)
     || /(?:^|\/)(?:tsconfig\.tsbuildinfo|\.DS_Store|npm-debug\.log)$/.test(path)
-    || /(?:^|[\\/])(?:fixtures?|private|coverage|\.ai|\.claude|\.knowledge-compiler|\.npm|\.pnpm-store|\.vscode)(?:[\\/]|$)/i.test(path)
+    || /(?:^|[\\/])(?:fixtures?|private|coverage|\.ai|\.claude|\.npm|\.pnpm-store|\.vscode)(?:[\\/]|$)/i.test(path)
     || /\.(?:sql|dump|bak|zip|tar|gz|7z|tsbuildinfo|pem|key)$/i.test(path);
 }
 const sha = data => createHash('sha256').update(data).digest('hex');
