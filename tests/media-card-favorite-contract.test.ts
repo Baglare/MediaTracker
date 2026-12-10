@@ -25,7 +25,8 @@ describe("media card favorite ribbon", () => {
   it("uses a semantic passive surface and a separate rose favorite state", () => {
     expect(favorite).toContain("var(--app-surface-elevated)");
     expect(favorite).toContain("var(--app-border-strong)");
-    expect(favorite).toContain("from-rose-400 to-rose-600");
+    expect(favorite).toContain("bg-rose-600 text-white");
+    expect(favorite).not.toContain("bg-gradient");
     expect(favorite).not.toMatch(/connectionColor|var\(--app-accent\)|var\(--w-/);
   });
 

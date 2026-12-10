@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { Award, BookOpen, Clapperboard, ShieldCheck, Swords, Trophy } from "lucide-react";
+import { Award, BookOpen, Check, Clapperboard, ShieldCheck, Swords, Trophy } from "lucide-react";
 import Link from "next/link";
 
 import { EmptyState } from "@/components/ui/empty-state";
@@ -129,7 +129,7 @@ export function ProgressionDashboard({ userId }: { userId: string }) {
         {summary.quests.length===0?<EmptyState compact title="Etkin görev yok" description="Yeni görevler açıldığında burada görünecek." icon={<ShieldCheck className="h-5 w-5" aria-hidden="true"/>}/>:<div className="space-y-2">{summary.quests.map((quest)=><article key={quest.key} className="rounded-xl border border-[var(--app-border)] bg-[var(--app-surface-2)] p-3"><div className="flex justify-between gap-3"><p className="text-sm font-medium">{quest.name}</p><StatusBadge tone={quest.active?"accent":"neutral"}>{quest.active?`${quest.currentValue}/${quest.target}`:"Yakında"}</StatusBadge></div><p className="mt-1 text-xs text-[var(--app-text-muted)]">{quest.description} · +{quest.rewardXp} XP</p></article>)}</div>}
       </PageSection>
       <PageSection title="Rozetler" description="Profilinde göstermek için en fazla 5 kazanılmış rozet seç.">
-        {summary.badges.length===0?<EmptyState compact title="Henüz rozet yok" description="Kazandığın rozetler burada sergilenecek." icon={<Award className="h-5 w-5" aria-hidden="true"/>}/>:<div className="grid gap-2">{summary.badges.map((badge)=><button type="button" onClick={()=>void saveBadges(badge.key)} key={badge.key} aria-pressed={badge.selected} className={`rounded-xl border p-3 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)] ${badge.selected?"border-[var(--app-selected-border)] bg-[var(--app-selected-bg)]":"border-[var(--app-border)] bg-[var(--app-surface-2)] hover:bg-[var(--app-card-hover)]"}`}><p className="text-sm font-medium">{badge.name}{badge.selected&&<span className="ml-2 text-xs text-[var(--app-selected-text)]">✓ Seçili</span>}</p><p className="mt-1 text-xs text-[var(--app-text-muted)]">{badge.description}</p></button>)}</div>}
+        {summary.badges.length===0?<EmptyState compact title="Henüz rozet yok" description="Kazandığın rozetler burada sergilenecek." icon={<Award className="h-5 w-5" aria-hidden="true"/>}/>:<div className="grid gap-2">{summary.badges.map((badge)=><button type="button" onClick={()=>void saveBadges(badge.key)} key={badge.key} aria-pressed={badge.selected} className={`rounded-xl border p-3 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)] ${badge.selected?"border-[var(--app-selected-border)] bg-[var(--app-selected-bg)]":"border-[var(--app-border)] bg-[var(--app-surface-2)] hover:bg-[var(--app-card-hover)]"}`}><p className="text-sm font-medium">{badge.name}{badge.selected&&<span className="ml-2 inline-flex items-center gap-1 text-xs text-[var(--app-selected-text)]"><Check className="h-3 w-3" aria-hidden="true"/>Seçili</span>}</p><p className="mt-1 text-xs text-[var(--app-text-muted)]">{badge.description}</p></button>)}</div>}
       </PageSection>
     </div>
 

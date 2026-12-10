@@ -184,8 +184,6 @@ type Pill = EastSubPill | TypePill;
 
 interface WorldConfig {
   key: WorldKey;
-  glyph: string;
-  glyphFontClass: string;
   title: string;
   subtitle: string;
   pills: Pill[];                  // İlk pill genellikle "Tümü".
@@ -194,8 +192,6 @@ interface WorldConfig {
 const WORLDS: Record<WorldKey, WorldConfig> = {
   east: {
     key: "east",
-    glyph: "東",
-    glyphFontClass: "text-base font-semibold",
     title: WORLD_THEME_REGISTRY.east.label,
     subtitle: WORLD_THEME_REGISTRY.east.shortDescription,
     pills: [
@@ -207,8 +203,6 @@ const WORLDS: Record<WorldKey, WorldConfig> = {
   },
   screen: {
     key: "screen",
-    glyph: "◉",
-    glyphFontClass: "text-lg font-bold",
     title: WORLD_THEME_REGISTRY.screen.label,
     subtitle: WORLD_THEME_REGISTRY.screen.shortDescription,
     pills: [
@@ -219,8 +213,6 @@ const WORLDS: Record<WorldKey, WorldConfig> = {
   },
   arch: {
     key: "arch",
-    glyph: "Æ",
-    glyphFontClass: "text-lg font-bold italic",
     title: WORLD_THEME_REGISTRY.arch.label,
     subtitle: WORLD_THEME_REGISTRY.arch.shortDescription,
     pills: [
@@ -263,117 +255,49 @@ export default function WorldHero({
   const w = WORLDS[worldKey];
 
   return (
-    <div
-      // Surface: --w-* tokenları üzerinden ince kimlik. Stiller dünyadan
-      // bağımsız aynı; sadece renk değişkenleri swap olur (R10 plumbing).
-      // R20: Mobilde hero kompakt — px/py küçüldü, glyph daha küçük.
-      // Desktop boyutları (sm+) korunur.
-      className="relative overflow-hidden rounded-2xl px-4 py-3 sm:px-6 sm:py-5"
-      style={{
-        background:
-          "linear-gradient(135deg, rgba(24,24,27,0.85), rgba(9,9,11,0.85)), var(--w-soft)",
-        boxShadow: "inset 0 0 0 1px color-mix(in srgb, var(--w-primary) 22%, transparent)",
-      }}
+    // Obi: dünya başlığı düz baskı renginde bir kuşaktır. Dünyanın adı
+    // dar kesim büyük harfle, içerdiği türler hemen yanında yazar; alt
+    // filtreler kuşağın üzerinde kâğıt rengi düğmelerdir.
+    <section
+      key={worldKey}
+      aria-label={`${w.title} dünyası`}
+      className="obi-band flex flex-wrap items-center justify-between gap-x-6 gap-y-3 rounded-md px-4 py-4 sm:px-6"
+      style={{ background: "var(--w-band)" }}
     >
-      {/* Sağ üst köşede çok hafif bir tint — motif değil, sadece renk havası.
-          Macro animasyon / katana / aperture yok (R11 brief). */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -top-16 -right-12 h-40 w-40 rounded-full opacity-40 blur-2xl"
-        style={{ background: "var(--w-primary)" }}
-      />
-
-      {/* R14: İçerik subtree `key={worldKey}` ile dünya değişiminde remount
-          olur, böylece r14-hero-*-enter `forwards` animasyonları sıfırdan
-          oynar. eastSub/typeFilter değişimi worldKey'i etkilemediği için
-          alt pill seçimleri entrance'ı re-trigger ETMEZ — sadece dünya
-          değişiminde 250–500ms aralığında bir kerelik fade/slide. */}
-      <div
-        key={worldKey}
-        className="relative flex flex-wrap items-center gap-x-4 gap-y-3 justify-between"
-      >
-        <div className="flex items-center gap-3 min-w-0">
-          {/* Glyph rozeti — kanji / aperture / Æ + dünya-spesifik karakter */}
-          <span
-            className={`r14-hero-glyph-enter ${glyphCharacterClass(worldKey)} flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${w.glyphFontClass}`}
-            style={{
-              background: "var(--w-soft)",
-              color: "var(--w-primary-strong)",
-            }}
-          >
-            {w.glyph}
-          </span>
-          <div className="r14-hero-text-enter min-w-0">
-            <h2
-              className="text-sm font-semibold tracking-wide truncate"
-              style={{ color: "var(--w-primary-strong)" }}
-            >
-              {w.title}
-            </h2>
-            <p className="text-xs text-zinc-400 truncate">{w.subtitle}</p>
-          </div>
-        </div>
-
-        {/* R13.2: Tüm dünyalarda pill'ler interaktif. Doğu eastSubFilter,
-            Kadraj/Arşiv typeFilter üzerinden. R14: pill grubunun entrance'ı
-            text bloğundan sonra (120ms gecikmeli) gelir.
-            R20: Mobilde pill grubu yatay scroll'a düşer; sm+ wrap davranışı
-            korunur. -mx ile container kenarına nefes alır. */}
-        <div className="r14-hero-pills-enter -mx-1 flex sm:flex-wrap items-center gap-2 overflow-x-auto sm:overflow-visible scrollbar-hide px-1 touch-pan-x w-full sm:w-auto">
-          {w.pills.map((pill) => {
-            if (pill.kind === "east-sub") {
-              const isActive = eastSub === pill.id;
-              return (
-                <SubButton
-                  key={`east-${pill.id}`}
-                  label={pill.label}
-                  active={isActive}
-                  onClick={() => onEastSubChange(pill.id)}
-                  Icon={pill.Icon}
-                  // V5A.4: aktif/pasif geçişinde key remount → animasyon bir kez oynar.
-                  iconKey={isActive ? "active" : "idle"}
-                  iconAnimClass={isActive ? pill.activeAnimClass : undefined}
-                />
-              );
-            }
-            // pill.kind === "type" → typeFilter wiring (Kadraj/Arşiv)
-            const isActive = typeFilter === pill.id;
+      <div className="min-w-0">
+        <h2 className="obi-display text-[34px] leading-none text-white sm:text-[40px]">{w.title}</h2>
+        <p className="mt-1.5 text-[14px] text-white/85">{w.subtitle}</p>
+      </div>
+      <div className="-mx-1 flex items-center gap-1.5 overflow-x-auto px-1 scrollbar-hide touch-pan-x sm:flex-wrap sm:overflow-visible" role="group" aria-label="Tür">
+        {w.pills.map((pill) => {
+          if (pill.kind === "east-sub") {
+            const isActive = eastSub === pill.id;
             return (
               <SubButton
-                key={`type-${pill.id}`}
+                key={`east-${pill.id}`}
                 label={pill.label}
                 active={isActive}
-                onClick={() => onTypeChange(pill.id)}
+                onClick={() => onEastSubChange(pill.id)}
                 Icon={pill.Icon}
-                // R14: Aktif Kadraj/Arşiv pill'lerine küçük dünya-spesifik
-                // glow. Doğu pill'leri zaten V5A.4 ikon mikro animasyonunu
-                // kullandığı için burada ek dekorasyon almıyor.
-                activeExtraClass={
-                  worldKey === "screen"
-                    ? "r14-pill-screen-active"
-                    : worldKey === "arch"
-                      ? "r14-pill-arch-active"
-                      : undefined
-                }
+                iconKey={isActive ? "active" : "idle"}
+                iconAnimClass={isActive ? pill.activeAnimClass : undefined}
               />
             );
-          })}
-        </div>
+          }
+          const isActive = typeFilter === pill.id;
+          return (
+            <SubButton
+              key={`type-${pill.id}`}
+              label={pill.label}
+              active={isActive}
+              onClick={() => onTypeChange(pill.id)}
+              Icon={pill.Icon}
+            />
+          );
+        })}
       </div>
-    </div>
+    </section>
   );
-}
-
-// R14: Dünya glyph rozetine karakter veren class adını döner.
-function glyphCharacterClass(world: WorldKey): string {
-  switch (world) {
-    case "east":
-      return "r14-glyph-east";
-    case "screen":
-      return "r14-glyph-screen";
-    case "arch":
-      return "r14-glyph-arch";
-  }
 }
 
 // ----- Pill primitives -----
@@ -384,7 +308,6 @@ function SubButton({
   Icon,
   iconKey,
   iconAnimClass,
-  activeExtraClass,
 }: {
   label: string;
   active: boolean;
@@ -392,36 +315,19 @@ function SubButton({
   Icon?: (props: { className?: string }) => React.ReactElement;
   iconKey?: string;
   iconAnimClass?: string;
-  // R14: Aktif state'e eklenecek ekstra class — dünya-spesifik glow için.
-  // Doğu pill'lerinde verilmez (V5A.4 ikon animasyonu yeterli).
-  activeExtraClass?: string;
 }) {
   return (
     <button
       type="button"
       onClick={onClick}
-      className={`shrink-0 flex items-center gap-1.5 px-3 h-9 sm:h-auto sm:py-1.5 rounded-lg text-xs font-medium tracking-wide transition-colors cursor-pointer ${
+      aria-pressed={active}
+      className={`inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-md px-3.5 text-[14px] font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white ${
         active
-          ? `ring-1 ${activeExtraClass ?? ""}`
-          : "bg-zinc-900/60 text-zinc-400 hover:text-zinc-200 ring-1 ring-zinc-800"
+          ? "bg-white text-[#141416]"
+          : "border border-white/45 text-white hover:bg-white/15"
       }`}
-      style={
-        active
-          ? {
-              background: "var(--w-soft)",
-              color: "var(--w-primary-strong)",
-              // ring color override
-              boxShadow: "inset 0 0 0 1px color-mix(in srgb, var(--w-primary) 40%, transparent)",
-            }
-          : undefined
-      }
     >
-      {Icon && (
-        <Icon
-          key={iconKey}
-          className={`w-3.5 h-3.5 ${iconAnimClass ?? ""}`}
-        />
-      )}
+      {Icon && <Icon key={iconKey} className={`h-4 w-4 ${iconAnimClass ?? ""}`} />}
       <span>{label}</span>
     </button>
   );

@@ -1,6 +1,6 @@
 "use client";
 
-import { BarChart3, Check, Gauge, Palette, RotateCcw, Sparkles } from "lucide-react";
+import { BarChart3, Check, Gauge, RotateCcw, Sparkles } from "lucide-react";
 import { useState } from "react";
 
 import { useAppearanceRuntime } from "./appearance-runtime";
@@ -27,11 +27,11 @@ export interface AppearanceAccentOption {
 export const APPEARANCE_THEME_OPTIONS = Object.values(BASE_THEME_REGISTRY);
 
 export const APPEARANCE_ACCENT_OPTIONS: readonly AppearanceAccentOption[] = [
-  { id: "auto", label: "Otomatik", description: "Aktif içerik dünyasını izler.", preview: "linear-gradient(90deg, #e8b86a, #6fb0e0, #b8956a)" },
+  { id: "auto", label: "Otomatik", description: "Aktif içerik dünyasını izler.", preview: "linear-gradient(90deg, #e2553a, #3d7fd1, #b08a3e)" },
   { id: "theme", label: "Tema rengi", description: "Seçili temel temanın kendi vurgusunu kullanır.", preview: "var(--app-accent)" },
-  { id: "east", label: WORLD_THEME_REGISTRY.east.label, description: "Sıcak altın ve lake vurgusunu sabitler.", preview: WORLD_THEME_REGISTRY.east.primary },
-  { id: "screen", label: WORLD_THEME_REGISTRY.screen.label, description: "Sinema mavisi vurgusunu sabitler.", preview: WORLD_THEME_REGISTRY.screen.primary },
-  { id: "arch", label: WORLD_THEME_REGISTRY.arch.label, description: "Parşömen altını vurgusunu sabitler.", preview: WORLD_THEME_REGISTRY.arch.primary },
+  { id: "east", label: WORLD_THEME_REGISTRY.east.label, description: "Vermilyon kuşak vurgusunu sabitler.", preview: WORLD_THEME_REGISTRY.east.primary },
+  { id: "screen", label: WORLD_THEME_REGISTRY.screen.label, description: "Kobalt kuşak vurgusunu sabitler.", preview: WORLD_THEME_REGISTRY.screen.primary },
+  { id: "arch", label: WORLD_THEME_REGISTRY.arch.label, description: "Okra kuşak vurgusunu sabitler.", preview: WORLD_THEME_REGISTRY.arch.primary },
   { id: "neutral", label: "Nötr", description: "Ana uygulama vurgusunu sakin ve nötr tutar.", preview: WORLD_THEME_REGISTRY.neutral.primary },
 ];
 
@@ -91,23 +91,18 @@ export default function AppearanceSettingsCard({
   };
 
   return (
-    <section className="app-panel rounded-2xl border p-[var(--app-panel-padding)] lg:col-span-2" aria-labelledby="appearance-settings-title">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="flex items-start gap-3">
-          <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[var(--app-accent-soft)] text-[var(--app-accent-strong)] ring-1 ring-[color-mix(in_srgb,var(--app-accent)_30%,transparent)]">
-            <Palette className="h-5 w-5" aria-hidden="true" />
-          </div>
-          <div>
-            <h2 id="appearance-settings-title" className="text-base font-semibold text-[var(--app-text-primary)]">Görünüm</h2>
-            <p className="mt-1 max-w-3xl text-sm text-[var(--app-text-muted)]">
-              Temel uygulama görünümünü ve ondan bağımsız dünya vurgusunu seç.
-            </p>
-          </div>
-        </div>
+    // Obi: Ayarlar'daki "Görünüm" bölüm başlığı zaten var; burada ikinci bir
+    // başlık ve kutu yok. Bölümler doğrudan alt alta açılır.
+    <section aria-labelledby="appearance-settings-title">
+      <h3 id="appearance-settings-title" className="sr-only">Görünüm tercihleri</h3>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="text-[14px] text-[var(--app-text-muted)]">
+          Temel görünüm ve ondan bağımsız dünya vurgusu.
+        </p>
         <button
           type="button"
           onClick={reset}
-          className="inline-flex items-center gap-2 rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] px-3 py-2 text-xs font-medium text-[var(--app-text-secondary)] hover:bg-[var(--app-hover)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
+          className="inline-flex h-9 items-center gap-2 rounded-md border border-[var(--app-border-strong)] px-3 text-[14px] font-medium text-[var(--app-text-secondary)] hover:bg-[var(--app-hover)] hover:text-[var(--app-text-primary)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
         >
           <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
           Varsayılana dön

@@ -1,7 +1,7 @@
 "use client";
 
 import type { ComponentType } from "react";
-import { ChevronDown, Layers, Library as LibraryIcon, PlayCircle } from "lucide-react";
+import { ChevronDown, Layers, Library as LibraryIcon, PlayCircle, SearchX } from "lucide-react";
 import LibraryControlBar, {
   LibrarySectionControls,
   type LibrarySort,
@@ -76,23 +76,23 @@ function SectionHeading({
             }`}
           />
         )}
-        <Icon className="h-4 w-4 shrink-0 text-[var(--app-accent)]" />
-        <span className="truncate text-[15px] font-semibold tracking-tight text-[var(--app-text-primary)]">
+        <Icon className="h-[18px] w-[18px] shrink-0 text-[var(--app-text-muted)]" />
+        <span className="truncate text-[20px] font-semibold tracking-[-0.01em] text-[var(--app-text-primary)]">
           {title}
         </span>
-        <span className="shrink-0 rounded-md border border-[var(--app-border)] bg-[var(--app-surface-2)] px-1.5 py-0.5 font-mono text-[11px] tabular-nums text-[var(--app-text-muted)]">
+        <span className="shrink-0 text-[15px] tabular-nums text-[var(--app-text-muted)]">
           {count}
         </span>
       </span>
       <span className="flex flex-wrap items-center gap-3">
-        {hint && <span className="text-[11px] text-[var(--app-text-muted)]">{hint}</span>}
+        {hint && <span className="text-[13px] text-[var(--app-text-muted)]">{hint}</span>}
         {actions}
       </span>
     </>
   );
 
   const className =
-    "mb-3 flex w-full flex-wrap items-end justify-between gap-x-3 gap-y-2 border-b border-[var(--app-border)] pb-2 text-left";
+    "mb-4 flex w-full flex-wrap items-center justify-between gap-x-3 gap-y-2 text-left";
 
   return onOpenChange ? (
     <button
@@ -135,8 +135,8 @@ export default function LibraryFeature({
 }: LibraryFeatureProps) {
   const gridClass =
     libraryView === "list"
-      ? "grid grid-cols-1 gap-3 items-start"
-      : "grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-4 items-start";
+      ? "obi-list"
+      : "obi-grid";
 
   const renderCard = (item: MediaItem) => {
     const related = resolveRelatedAction(item);
@@ -182,17 +182,15 @@ export default function LibraryFeature({
       />
 
       {model.filtered.length === 0 ? (
-        <div className="flex flex-col items-center justify-center rounded-2xl border border-[var(--app-border)] bg-[var(--app-surface-1)] py-20">
-          <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[var(--app-surface-2)]">
-            <span className="text-3xl" aria-hidden="true">🔍</span>
-          </div>
-          <p className="text-sm text-[var(--app-text-secondary)]">Sonuç bulunamadı</p>
-          <p className="mt-1 text-xs text-[var(--app-text-muted)]">
-            Arama veya filtrelerini değiştirerek tekrar dene.
+        <div className="flex flex-col items-start gap-2 rounded-md border border-dashed border-[var(--app-border-strong)] px-6 py-14 sm:items-center sm:text-center">
+          <SearchX className="h-7 w-7 text-[var(--app-text-muted)]" aria-hidden="true" />
+          <p className="mt-2 text-[18px] font-semibold text-[var(--app-text-primary)]">Bu filtrede kayıt yok</p>
+          <p className="text-[14px] text-[var(--app-text-muted)]">
+            Aramayı temizle ya da Durum ve Dünya seçimlerini değiştir.
           </p>
         </div>
       ) : (
-        <div className="space-y-[var(--app-section-gap)]">
+        <div className="space-y-[calc(var(--app-section-gap)*1.6)]">
           {model.continueItems.length > 0 && (
             <section aria-label="Devam Ettiklerim">
               <SectionHeading
@@ -204,7 +202,7 @@ export default function LibraryFeature({
                 onOpenChange={onContinueSectionOpenChange}
               />
               {continueSectionOpen && (
-                <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-2 2xl:grid-cols-3">
+                <div className="obi-shelf">
                   {model.continueItems.map(renderCard)}
                 </div>
               )}
@@ -243,9 +241,9 @@ export default function LibraryFeature({
             </section>
           )}
 
-          <section aria-label="Kütüphanem">
+          <section aria-label="Tüm kayıtlar">
             <SectionHeading
-              title="Kütüphanem"
+              title="Tüm kayıtlar"
               count={model.singletonItems.length}
               icon={LibraryIcon}
               actions={

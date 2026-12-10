@@ -169,9 +169,9 @@ function Statistics({
             <section className="app-panel rounded-2xl border p-4">
               <h2 className="mb-4 text-sm font-semibold text-[var(--app-text-primary)]">Dünya dağılımı</h2>
               <div className="space-y-3">
-                <DistributionBar label="Doğu" count={model.worlds.east} max={maxWorld} tone="violet" />
-                <DistributionBar label="Kadraj" count={model.worlds.screen} max={maxWorld} tone="sky" />
-                <DistributionBar label="Arşiv" count={model.worlds.library} max={maxWorld} tone="amber" />
+                <DistributionBar label="Doğu · anime, manga, novel" count={model.worlds.east} max={maxWorld} color="var(--obi-east)" />
+                <DistributionBar label="Kadraj · film, dizi" count={model.worlds.screen} max={maxWorld} color="var(--obi-screen)" />
+                <DistributionBar label="Arşiv · kitap" count={model.worlds.library} max={maxWorld} color="var(--obi-arch)" />
               </div>
             </section>
             <section className="app-panel rounded-2xl border p-4">
@@ -186,7 +186,7 @@ function Statistics({
             </section>
             <section className="app-panel rounded-2xl border p-4">
               <h2 className="text-sm font-semibold text-[var(--app-text-primary)]">Aktivite özeti</h2>
-              <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--app-text-muted)]">
+              <p className="mt-4 text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--app-text-muted)]">
                 Son 7 gün
               </p>
               <p className="mt-1 text-2xl font-semibold tabular-nums text-[var(--app-text-primary)]">
@@ -199,7 +199,7 @@ function Statistics({
                       <span className="truncate text-[12px] font-medium text-[var(--app-text-primary)]">
                         {log.mediaTitle}
                       </span>
-                      <span className="shrink-0 text-[11px] text-[var(--app-text-muted)]">
+                      <span className="shrink-0 text-[12px] text-[var(--app-text-muted)]">
                         {log.action === "complete" ? "Tamamlandı" : "İlerleme"}
                       </span>
                     </div>
@@ -352,11 +352,11 @@ export default function PersonalLibraryFeature(props: PersonalLibraryFeatureProp
                     <h2 className="text-[15px] font-semibold text-[var(--app-text-primary)]">
                       Bitirmeye Yakın
                     </h2>
-                    <span className="text-[11px] text-[var(--app-text-muted)]">
+                    <span className="text-[12px] text-[var(--app-text-muted)]">
                       {nearCompletion.length}
                     </span>
                   </div>
-                  <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-2 xl:grid-cols-3">
+                  <div className="obi-grid">
                     {nearCompletion.map(renderMediaCard)}
                   </div>
                 </section>
@@ -397,7 +397,7 @@ export default function PersonalLibraryFeature(props: PersonalLibraryFeatureProp
               tone="text-zinc-500"
             />
           ) : (
-            <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-2 xl:grid-cols-3">
+            <div className="obi-grid">
               {model.visible.map(renderMediaCard)}
             </div>
           )}
