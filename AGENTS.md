@@ -1,6 +1,6 @@
 # Project instructions: MediaTracker
 
-Commit, push ve pull request işlemlerini uygun yerlerde kendi takdirinle yap; deployment ve uzak servis mutasyonu için sor. Merge, force push ve uzak dal silme bu izne dahil değildir.
+Deployment, uzak servis mutasyonu, merge, force push ve uzak dal silme için sor.
 
 ## Critical rules
 
