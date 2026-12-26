@@ -1,8 +1,9 @@
 import 'server-only';
 import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
 
-// Better Auth 1.7.7 signs { email, iat, exp } with HS256; email changes are
-// deliberately outside the native HTTP contract. Accept one encoding per JWT.
+// Better Auth 1.7.16 signs { email, userId, iat, exp } with HS256; links issued by
+// 1.7.7 have no userId and expire within an hour. Email changes are deliberately
+// outside the native HTTP contract. Accept one encoding per JWT.
 export function emailVerificationProof(token: string, secret: string, user: { id: string; email: string },
   env: Record<string, string | undefined>, now = Math.floor(Date.now() / 1000),
   purpose: 'email-verification' | 'email-verification-issue' = 'email-verification') {
@@ -14,8 +15,9 @@ export function emailVerificationProof(token: string, secret: string, user: { id
   if (signature.length !== expected.length || !timingSafeEqual(signature, expected)) throw new Error('invalid_verification_token');
   const header = JSON.parse(Buffer.from(parts[0], 'base64url').toString('utf8'));
   const payload = JSON.parse(Buffer.from(parts[1], 'base64url').toString('utf8'));
-  if (JSON.stringify(header) !== '{"alg":"HS256"}' || Object.keys(payload).sort().join(',') !== 'email,exp,iat'
-    || payload.email !== user.email || !/^[0-9a-f-]{36}$/.test(user.id)
+  const claims = Object.keys(payload).sort().join(',');
+  if (JSON.stringify(header) !== '{"alg":"HS256"}' || (claims !== 'email,exp,iat' && claims !== 'email,exp,iat,userId')
+    || (claims.endsWith(',userId') && payload.userId !== user.id) || payload.email !== user.email || !/^[0-9a-f-]{36}$/.test(user.id)
     || !Number.isSafeInteger(payload.iat) || !Number.isSafeInteger(payload.exp)
     || payload.iat > now || payload.exp <= now || payload.exp <= payload.iat || payload.exp - payload.iat > 3600)
     throw new Error('invalid_verification_token');

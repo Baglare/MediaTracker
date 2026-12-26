@@ -4,7 +4,22 @@ import { createHmac, randomBytes } from 'node:crypto';
 import { nativeSmtpConfig } from '@/lib/auth/smtp-config';
 vi.mock('server-only', () => ({}));
 const mock = vi.hoisted(() => ({ store: {} as Record<string, Record<string, unknown>[]>, issued: new Map<string,string>(), replays: new Set<string>(), tasks: [] as (() => Promise<void>)[], send: vi.fn() }));
-vi.mock('@/lib/backend/postgres', () => ({ getNativePool: () => Object.assign(memoryAdapter(mock.store), { query: async (_sql: string, args: string[]) => {
+function adapterWithRowLocks() {
+  const factory = memoryAdapter(mock.store);
+  // The memory adapter has no row locks. PostgreSQL makes a competing token DELETE wait
+  // for the first reset to commit, so competing transactions run one at a time here.
+  let queue: Promise<unknown> = Promise.resolve();
+  return (options: Parameters<typeof factory>[0]) => {
+    const adapter = factory(options), transaction = adapter.transaction;
+    adapter.transaction = callback => {
+      const result = queue.then(() => transaction(callback));
+      queue = result.catch(() => {});
+      return result;
+    };
+    return adapter;
+  };
+}
+vi.mock('@/lib/backend/postgres', () => ({ getNativePool: () => Object.assign(adapterWithRowLocks(), { query: async (_sql: string, args: string[]) => {
   const p = JSON.parse(args[0]); const user = mock.store.user.find(u => u.id === p[1] && u.email === p[2]);
   if (_sql.includes('register_email_verification')) { mock.issued.set(p[7],p[1]); return { rows: [] }; }
   if (!user || user.emailVerified || mock.replays.has(p[7]) || mock.issued.get(p[7]) !== p[1]) throw new Error('rejected');
@@ -133,6 +148,33 @@ it.each(['Replacement-password', password])('rejects a sign-in overlapping reset
   expect(response.headers.getSetCookie()).toHaveLength(0);
   expect(mock.store.session).toHaveLength(0);
   expect((await call('sign-in/email', { email, password: newPassword })).status).toBe(200);
+});
+it('revokes a session issued while the reset transaction is still uncommitted', async () => {
+  const { call } = await runtime();
+  await call('sign-up/email', { email, password, name: 'Synthetic' }); await drain();
+  await call('verify-email', { token: tokenFromMail() });
+  await call('request-password-reset', { email }); await drain();
+  const { getNativeAuth } = await import('@/lib/auth/native');
+  const { internalAdapter } = await getNativeAuth().$context;
+  const original = internalAdapter.updatePassword;
+  let release!: () => void, entered!: () => void;
+  const paused = new Promise<void>(resolve => { entered = resolve; });
+  const resume = new Promise<void>(resolve => { release = resolve; });
+  // Sessions are already deleted here, but the new hash is not yet visible.
+  vi.spyOn(internalAdapter, 'updatePassword').mockImplementation(async (...args) => {
+    entered(); await resume; return original(...args);
+  });
+  const pendingReset = call('reset-password', { token: tokenFromMail(1), newPassword: 'Replacement-password' });
+  let cookie = '';
+  try {
+    await paused;
+    const login = await call('sign-in/email', { email, password });
+    expect(login.status).toBe(200);
+    cookie = login.headers.getSetCookie().map(c => c.split(';')[0]).join('; ');
+  } finally { release(); }
+  expect((await pendingReset).status).toBe(200);
+  expect(mock.store.session).toHaveLength(0);
+  expect(await (await call('get-session', {}, cookie)).json()).toBeNull();
 });
 it('keeps concurrent users credential checks request-local', async () => {
   const { call } = await runtime();

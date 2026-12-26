@@ -28,6 +28,12 @@ it('rejects expired/future/old-epoch, wrong purpose and email-change JWT payload
   for(const patch of [{iat:now-3601,exp:now-1},{iat:now+1},{exp:now+3601},{iat:now-1},{updateTo:'other@example.invalid'},{requestType:'change-email-verification'}])
     expect(()=>emailVerificationProof(token({email:user.email,iat:now,exp:now+3600,...patch}),secret,user,env,now)).toThrow();
 });
+it('accepts the userId claim only for the same account',()=>{
+  const claims={email:user.email,iat:now,exp:now+3600};
+  expect(()=>emailVerificationProof(token({...claims,userId:user.id}),secret,user,env,now)).not.toThrow();
+  for(const userId of ['bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb','',null])
+    expect(()=>emailVerificationProof(token({...claims,userId}),secret,user,env,now)).toThrow();
+});
 it('missing, malformed and mismatched signing configuration fails closed',()=>{
   for(const patch of [{NATIVE_EMAIL_VERIFICATION_KEY:''},{NATIVE_EMAIL_VERIFICATION_KEY:'x'.repeat(64)},{NATIVE_EMAIL_VERIFICATION_EPOCH:'0'},{NATIVE_EMAIL_VERIFICATION_EPOCH:String(now+1)}])
     expect(()=>emailVerificationProof(token(),secret,user,{...env,...patch},now)).toThrow();

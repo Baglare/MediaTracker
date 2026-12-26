@@ -1,9 +1,10 @@
 # Native email verification (014)
 
 No production operation has been performed. Public signup remains disabled.
-Better Auth 1.7.7 issues HS256 JWTs containing email/iat/exp. Native verification
-accepts only canonical base64url, the normal verification purpose, a matching
-account and a live token. Only then does Node sign the bounded proof with a
+Better Auth 1.7.16 issues HS256 JWTs containing email/userId/iat/exp. Native
+verification accepts only canonical base64url, the normal verification purpose, a
+matching account and a live token; a userId claim must equal that account's UUID
+(links issued by 1.7.7 omit it and expire within an hour). Only then does Node sign the bounded proof with a
 separate 32-byte HMAC key. Before SMTP delivery, a purpose-separated authenticated
 issuance binds the canonical JWT identity to the issuing UUID. Verification must
 consume that protected issuance for the same UUID/epoch/time, so an old token
