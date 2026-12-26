@@ -1,0 +1,364 @@
+/* ============================================ */
+/* OBI — Kuşak dünyası (2026-11 yeniden tasarım) */
+/* ============================================ */
+/* Kapaklar sahnede, durum kuşakta. Kuşak düz baskı rengidir: parlama,
+   cam, gradyan metin yok. Kuşak dolguları beyaz metinle >=4.5:1 kontrast
+   verecek kadar koyu seçildi; dünya vurgusu (--w-primary) metin ve odak
+   içindir. */
+
+:root,
+[data-world="neutral"] {
+  --w-band: #2e2e35;
+  --w-band-ink: #f2f0ea;
+}
+[data-world="east"]   { --w-band: #c8402a; --w-band-ink: #ffffff; }
+[data-world="screen"] { --w-band: #2d6bbf; --w-band-ink: #ffffff; }
+[data-world="arch"]   { --w-band: #8a6a2f; --w-band-ink: #ffffff; }
+
+:root {
+  --obi-east: #c8402a;
+  --obi-screen: #2d6bbf;
+  --obi-arch: #8a6a2f;
+  --obi-other: #4a4a52;
+  --obi-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Kart başına dünya: kartın kendi türünden gelir, sayfanın dünyasından değil. */
+.obi-east   { --obi: var(--obi-east); }
+.obi-screen { --obi: var(--obi-screen); }
+.obi-arch   { --obi: var(--obi-arch); }
+.obi-other  { --obi: var(--obi-other); }
+
+/* Başlık sesi: Onest, sakin kalınlık ve hafif sıkı aralık. Dar kesim ve
+   800 ağırlık kaldırıldı; kullanıcı afiş gibi bağıran başlığı yorucu buldu. */
+.obi-display {
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+/* --- Kuşak ------------------------------------------------------------- */
+
+.obi-band {
+  background: var(--obi, var(--w-band));
+  color: #ffffff;
+}
+
+.obi-band-meter {
+  height: 3px;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.obi-band-meter > i {
+  display: block;
+  height: 100%;
+  background: #ffffff;
+  transition: width 420ms var(--obi-ease);
+}
+
+.obi-card .obi-cover-band {
+  transition: transform 280ms var(--obi-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .obi-card:hover .obi-cover-band,
+  .obi-card:focus-within .obi-cover-band {
+    transform: translateY(-4px);
+  }
+}
+
+.obi-cover-img {
+  transition: filter 280ms ease;
+}
+
+.obi-card:hover .obi-cover-img {
+  filter: brightness(1.07);
+}
+
+/* Konteyner sorgusu: dar kartta poster, geniş (liste) kartta yatay. */
+.obi-card-container { container-type: inline-size; }
+
+.obi-card-layout { display: flex; flex-direction: column; }
+
+@container (min-width: 520px) {
+  .obi-card-layout { flex-direction: row; }
+  .obi-card-layout > .obi-card-cover { width: 148px; flex-shrink: 0; }
+}
+
+/* Raf: yatay kaydırmalı kapak dizisi. */
+.obi-shelf {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 168px;
+  gap: 16px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  padding-bottom: 8px;
+}
+
+.obi-shelf > * { scroll-snap-align: start; }
+
+@media (min-width: 1280px) {
+  .obi-shelf { grid-auto-columns: 184px; }
+}
+
+.obi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+  gap: 24px 16px;
+  align-items: start;
+}
+
+@media (min-width: 1280px) {
+  .obi-grid { grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); }
+}
+
+.obi-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+/* Dünya dağılımı: tek bir kuşak üç renge bölünür. */
+.obi-split { display: flex; height: 10px; overflow: hidden; border-radius: 2px; gap: 2px; }
+.obi-split > span { display: block; height: 100%; min-width: 2px; }
+
+/* Tarayıcı yüzeyleri */
+::selection {
+  background-color: color-mix(in srgb, var(--w-band) 75%, transparent);
+  color: #ffffff;
+}
+
+/* --- İmza hareketi: dünya geçişleri ------------------------------------ */
+/* Tek seferlik; yalnız kullanıcı dünya değiştirdiğinde (WorldTransition
+   token bump) oynar. Hepsi transform/opacity/clip-path; loop yok. */
+
+.wt-veil {
+  position: absolute;
+  inset: 0;
+  animation: wt-veil 900ms var(--obi-ease) both;
+}
+@keyframes wt-veil {
+  0% { opacity: 0; }
+  18% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* Doğu — tek kılıç kesiği vermilyon kuşağı ikiye ayırır. */
+.wt-east-veil { background: rgba(9, 9, 11, 0.55); }
+
+.wt-east-band {
+  position: absolute;
+  left: -10vw;
+  right: -10vw;
+  top: calc(50% - 9vh);
+  height: 18vh;
+  background: var(--obi-east);
+}
+.wt-east-band.top {
+  clip-path: polygon(0 0, 100% 0, 100% 30%, 0 70%);
+  animation: wt-east-top 900ms var(--obi-ease) both;
+}
+.wt-east-band.bottom {
+  clip-path: polygon(0 70%, 100% 30%, 100% 100%, 0 100%);
+  animation: wt-east-bottom 900ms var(--obi-ease) both;
+}
+@keyframes wt-east-top {
+  0% { opacity: 0; transform: rotate(-8deg) scaleX(0.4); }
+  22% { opacity: 1; transform: rotate(-8deg) scaleX(1); }
+  40% { opacity: 1; transform: rotate(-8deg) translate(0, 0); }
+  100% { opacity: 0; transform: rotate(-8deg) translate(-7vw, -10vh); }
+}
+@keyframes wt-east-bottom {
+  0% { opacity: 0; transform: rotate(-8deg) scaleX(0.4); }
+  22% { opacity: 1; transform: rotate(-8deg) scaleX(1); }
+  40% { opacity: 1; transform: rotate(-8deg) translate(0, 0); }
+  100% { opacity: 0; transform: rotate(-8deg) translate(7vw, 10vh); }
+}
+
+.wt-east-blade {
+  position: absolute;
+  left: -10vw;
+  width: 120vw;
+  top: calc(50% - 1px);
+  height: 2px;
+  background: #ffffff;
+  transform-origin: left center;
+  animation: wt-east-blade 900ms var(--obi-ease) both;
+}
+@keyframes wt-east-blade {
+  0%, 24% { transform: rotate(-11deg) scaleX(0); opacity: 1; }
+  40% { transform: rotate(-11deg) scaleX(1); opacity: 1; }
+  100% { transform: rotate(-11deg) scaleX(1); opacity: 0; }
+}
+
+/* Kadraj — projektör kapısı: ince yarıktan kare açılır, bir kez titrer. */
+.wt-screen-veil { background: rgba(5, 6, 8, 0.72); }
+
+.wt-screen-gate {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(76vw, 1100px);
+  aspect-ratio: 1.85 / 1;
+  transform: translate(-50%, -50%);
+  background: #f6efe0;
+  box-shadow: inset 0 0 0 10px #050608;
+  clip-path: inset(50% 0 50% 0);
+  animation: wt-screen-gate 1000ms var(--obi-ease) both;
+}
+@keyframes wt-screen-gate {
+  0% { clip-path: inset(50% 0 50% 0); opacity: 0.85; }
+  30% { clip-path: inset(0 0 0 0); opacity: 0.85; }
+  35% { opacity: 0.5; }
+  41% { opacity: 0.8; }
+  100% { clip-path: inset(0 0 0 0); opacity: 0; }
+}
+
+.wt-screen-strip {
+  position: absolute;
+  top: -10vh;
+  bottom: -10vh;
+  width: 30px;
+  background-color: #050608;
+  background-image: linear-gradient(180deg, #f6efe0 0 12px, transparent 12px);
+  background-size: 14px 26px;
+  background-position: center 0;
+  background-repeat: repeat-y;
+  animation: wt-screen-roll 1000ms var(--obi-ease) both;
+}
+.wt-screen-strip.left { left: calc(50% - min(38vw, 550px) - 46px); }
+.wt-screen-strip.right { right: calc(50% - min(38vw, 550px) - 46px); }
+@keyframes wt-screen-roll {
+  0% { transform: translateY(-26px); opacity: 0; }
+  25% { opacity: 0.9; }
+  100% { transform: translateY(26px); opacity: 0; }
+}
+
+/* Arşiv — damga: mühür basılır, mürekkep kalır, kalkar. */
+.wt-arch-veil { background: rgba(36, 26, 8, 0.6); }
+
+.wt-arch-stamp {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  padding: 18px 36px 16px;
+  border: 6px double #d1ae63;
+  border-radius: 6px;
+  color: #d1ae63;
+  text-align: center;
+  font-weight: 800;
+  animation: wt-arch-stamp 1000ms var(--obi-ease) both;
+}
+.wt-arch-stamp strong { display: block; font-size: clamp(44px, 7vw, 92px); line-height: 1; letter-spacing: 0.04em; }
+.wt-arch-stamp span { display: block; margin-top: 8px; font-size: 14px; letter-spacing: 0.26em; }
+@keyframes wt-arch-stamp {
+  0% { opacity: 0; transform: translate(-50%, -50%) rotate(-6deg) scale(1.45); }
+  22% { opacity: 1; transform: translate(-50%, -50%) rotate(-6deg) scale(0.97); }
+  30% { transform: translate(-50%, -50%) rotate(-6deg) scale(1); }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -50%) rotate(-6deg) scale(1); }
+}
+
+[data-effects="off"] .wt-veil,
+[data-effects="off"] .wt-east-band,
+[data-effects="off"] .wt-east-blade,
+[data-effects="off"] .wt-screen-gate,
+[data-effects="off"] .wt-screen-strip,
+[data-effects="off"] .wt-arch-stamp {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wt-veil,
+  .wt-east-band,
+  .wt-east-blade,
+  .wt-screen-gate,
+  .wt-screen-strip,
+  .wt-arch-stamp {
+    display: none !important;
+  }
+  .obi-card .obi-cover-band,
+  .obi-band-meter > i,
+  .obi-cover-img {
+    transition: none !important;
+  }
+}
+
+
+/* ============================================ */
+/* OBI — Uygulama geneli uyum katmanı           */
+/* ============================================ */
+/* Henüz tek tek yeniden yazılmamış sayfalar (Keşfet, Profil, sosyal sayfalar,
+   AI Danışman, kişisel sekmeler) aynı dile bu katmanla bağlanır. Bu kurallar
+   bilerek katmansızdır: Tailwind yardımcılarının (@layer utilities) önüne geçer.
+
+   1) Yüzeyler düz: büyük yuvarlak köşe ve yumuşak gölge yerine 6 px köşe,
+      kılçizgi kenar, gölgesiz panel.
+   2) Eski sabit mor/fuşya vurgu kuşak ve metin renklerine bağlanır
+      (ayrıntı aşağıda). */
+
+/* Eski mor dolgular (genelde beyaz yazıyla: bg-violet-500/600) kuşak
+   rengine bağlanır: nötrde koyu mürekkep, dünya seçiliyken o dünyanın
+   baskı rengi; beyaz yazı her temada okunur. Mor yazı tonları (200–400)
+   ana metin rengine bağlanır. [data-world] tekrar tanımı, --w-band'in
+   alt ağaçta yeniden çözülmesi içindir. */
+:root,
+[data-world] {
+  --color-violet-200: var(--app-text-primary);
+  --color-violet-300: var(--app-text-primary);
+  --color-violet-400: var(--app-text-primary);
+  --color-violet-500: var(--w-band);
+  --color-violet-600: var(--w-band);
+  --color-fuchsia-300: var(--app-text-primary);
+  --color-fuchsia-400: var(--app-text-primary);
+  --color-fuchsia-500: var(--w-band);
+}
+
+.app-panel,
+.app-section {
+  border-radius: 6px;
+  box-shadow: none;
+}
+
+.rounded-3xl,
+.rounded-2xl {
+  border-radius: 6px;
+}
+
+.rounded-xl {
+  border-radius: 6px;
+}
+
+/* Büyük, dağınık gölgeler yerine kılçizgi; modal ve açılır menüler
+   kendi offset gölgelerini (shadow-[...]) korur. */
+.shadow-lg:not([role="dialog"] *):not([role="menu"]),
+.shadow-xl:not([role="dialog"] *):not([role="menu"]),
+.shadow-2xl:not([role="dialog"] *):not([role="menu"]) {
+  box-shadow: none;
+}
+
+[data-effects="off"] .app-panel,
+[data-effects="off"] .app-section {
+  box-shadow: none;
+}
+
+/* Modal ve sabit katmanlardaki paneller derinliğini korur (ofsetli, yumuşak). */
+.fixed .app-panel,
+[role="dialog"] .app-panel,
+[aria-modal="true"] .app-panel {
+  box-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.55);
+}
+
+/* Nötr ("Tümü") dünya vurgusu: koyu temaya göre seçilmiş sabit zinc yerine
+   temanın kendi metin renklerinden türer; açık temalarda da okunur. */
+:root,
+[data-world="neutral"] {
+  --w-primary: var(--app-text-secondary);
+  --w-primary-strong: var(--app-text-primary);
+  --w-soft: color-mix(in srgb, var(--app-text-primary) 9%, transparent);
+  --w-border: color-mix(in srgb, var(--app-text-primary) 28%, transparent);
+  --w-glow: transparent;
+}

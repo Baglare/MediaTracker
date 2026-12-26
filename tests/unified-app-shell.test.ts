@@ -54,7 +54,7 @@ describe("canonical application shell", () => {
 describe("canonical navigation", () => {
   it("contains the required destinations once", () => {
     const labels = APP_NAVIGATION_ITEMS.map((item) => item.label);
-    for (const label of ["Dashboard", "Kütüphanem", "Keşfet", "Takvim", "Profil", "Akış", "Öneriler", "Bildirimler", "Kullanıcı Ara", "İlerleme", "Ayarlar"]) {
+    for (const label of ["Ana sayfa", "Kütüphanem", "Keşfet", "Takvim", "Profil", "Akış", "Öneriler", "Bildirimler", "Kullanıcı Ara", "İlerleme", "Ayarlar"]) {
       expect(labels.filter((candidate) => candidate === label), label).toHaveLength(1);
     }
   });

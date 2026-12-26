@@ -1,46 +1,31 @@
 "use client";
 
 // ============================================
-// Page Header (R7: Layout Redesign)
+// Page Header — Obi
 // ============================================
-// Sidebar/topbar shell ile tutarlı, tüm tab içeriklerinin başına gelen
-// ortak başlık bandı. Kütüphanem sekmesindeki SectionHead'in büyük
-// kardeşi; aynı amber ikon + zinc başlık dilini kullanır ve altında ince
-// ayırıcı border bırakır. Sadece görsel; logic yok.
+// Sekme sayfalarının başlığı: dar kesim büyük başlık, altında tek satır
+// açıklama. İkon kutusu, üst etiket ve gradyan yok; sayfanın kimliğini
+// başlığın kendisi taşır. Sağ tarafta isteğe bağlı eylemler.
 
 import type { LucideIcon } from "lucide-react";
 
 interface PageHeaderProps {
-  icon: LucideIcon;
+  icon?: LucideIcon;
   title: string;
   subtitle?: string;
   actions?: React.ReactNode;
 }
 
-export default function PageHeader({
-  icon: Icon,
-  title,
-  subtitle,
-  actions,
-}: PageHeaderProps) {
+export default function PageHeader({ title, subtitle, actions }: PageHeaderProps) {
   return (
-    <header className="flex items-end justify-between gap-4 pb-3 mb-5 border-b border-[var(--app-border)]">
-      <div className="flex items-center gap-2.5 min-w-0">
-        <div className="w-8 h-8 rounded-lg bg-[var(--app-surface-1)] ring-1 ring-[var(--app-border)] grid place-items-center">
-          <Icon className="w-4 h-4 text-[var(--app-accent-strong)]" />
-        </div>
-        <div className="min-w-0">
-          <h1 className="text-lg font-semibold text-[var(--app-text-primary)] tracking-tight leading-tight truncate">
-            {title}
-          </h1>
-          {subtitle && (
-            <p className="text-[12px] text-[var(--app-text-muted)] leading-tight mt-0.5 truncate">
-              {subtitle}
-            </p>
-          )}
-        </div>
+    <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
+      <div className="min-w-0">
+        <h1 className="obi-display text-[44px] text-[var(--app-text-primary)] sm:text-[56px]">{title}</h1>
+        {subtitle && (
+          <p className="mt-2 max-w-[60ch] text-[15px] text-[var(--app-text-muted)]">{subtitle}</p>
+        )}
       </div>
-      {actions && <div className="flex items-center gap-2 shrink-0">{actions}</div>}
+      {actions && <div className="flex shrink-0 items-center gap-2">{actions}</div>}
     </header>
   );
 }

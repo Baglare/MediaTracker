@@ -34,11 +34,11 @@ interface WorldTransitionProps {
   effectsLevel: EffectsLevel;
 }
 
-// Süreler 700–1400ms aralığında. Loop yok.
+// Obi imza hareketi: 900–1000ms, tek seferlik, loop yok.
 const PLAY_MS: Record<Exclude<WorldKey, "neutral">, number> = {
-  east: 1150,    // slash 1000 + tint 1100 (overlap)
-  screen: 1250,  // aperture 1200 + beam 1100
-  arch: 1000,   // seal 900 + ink 1000
+  east: 900,    // kılıç kesiği kuşağı ikiye ayırır
+  screen: 1000, // projektör kapısı açılır, bir kez titrer
+  arch: 1000,   // damga basılır, kalkar
 };
 
 interface PlayState {
@@ -111,27 +111,35 @@ function Overlay({
   world: Exclude<WorldKey, "neutral">;
   effectsLevel: Exclude<EffectsLevel, "off">;
 }) {
+  // subtle: yalnız dünyanın ana hareketi; full: perde ve yardımcı katmanlar da.
   const full = effectsLevel === "full";
   switch (world) {
     case "east":
       return (
         <>
-          <div className="r13-east-tint" />
-          {full && <div className="r13-east-slash" />}
+          {full && <div className="wt-veil wt-east-veil" />}
+          <div className="wt-east-band top" />
+          <div className="wt-east-band bottom" />
+          <div className="wt-east-blade" />
         </>
       );
     case "screen":
       return (
         <>
-          <div className="r13-screen-beam" />
-          {full && <div className="r13-screen-aperture" />}
+          {full && <div className="wt-veil wt-screen-veil" />}
+          {full && <div className="wt-screen-strip left" />}
+          {full && <div className="wt-screen-strip right" />}
+          <div className="wt-screen-gate" />
         </>
       );
     case "arch":
       return (
         <>
-          <div className="r13-arch-ink" />
-          {full && <div className="r13-arch-seal" />}
+          {full && <div className="wt-veil wt-arch-veil" />}
+          <div className="wt-arch-stamp">
+            <strong>ARŞİV</strong>
+            <span>KİTAPLIK DAMGASI</span>
+          </div>
         </>
       );
   }

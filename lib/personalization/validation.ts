@@ -37,6 +37,7 @@ const EFFECTS_LEVELS = new Set<EffectsLevel>(["off", "subtle", "full"]);
 const DENSITIES = new Set<AppDensity>(["comfortable", "compact"]);
 const CHART_PALETTES = new Set<ChartPaletteId>([
   "standard",
+  "vivid",
   "ocean",
   "pastel",
   "high_contrast",

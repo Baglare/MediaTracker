@@ -4,6 +4,7 @@ import Link from "next/link";
 
 import {
   APP_NAVIGATION_ITEMS,
+  isPrimaryNavigationItem,
   type AppNavigationId,
   type DashboardTabId,
 } from "@/components/app-shell/app-navigation";
@@ -15,16 +16,17 @@ interface AppTabsProps {
   onChange: (tab: DashboardTabId) => void;
 }
 
+// Mobil: yalnız beş ana hedef. Geri kalanı üst bardaki menü çekmecesinde.
 export default function AppTabs({ activeNavigationId, onChange }: AppTabsProps) {
   return (
-    <div className="scrollbar-hide -mx-1 flex touch-pan-x items-center gap-1.5 overflow-x-auto overscroll-x-contain px-1 pb-1 sm:pb-0" aria-label="Mobil navigasyon">
-      {APP_NAVIGATION_ITEMS.map((item) => {
+    <div className="scrollbar-hide -mx-1 flex touch-pan-x items-center gap-1 overflow-x-auto overscroll-x-contain px-1" aria-label="Mobil navigasyon">
+      {APP_NAVIGATION_ITEMS.filter(isPrimaryNavigationItem).map((item) => {
         const Icon = item.icon;
         const active = activeNavigationId === item.id;
-        const classes = `relative inline-flex h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border px-3 text-[13px] font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)] ${
+        const classes = `inline-flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-md px-3 text-[14px] font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)] ${
           active
-            ? "border-[var(--app-accent)] bg-[var(--app-selected)] text-[var(--app-text-primary)]"
-            : "border-transparent text-[var(--app-text-muted)] hover:bg-[var(--app-hover)] hover:text-[var(--app-text-primary)]"
+            ? "bg-[var(--app-text-primary)] text-[var(--app-bg)] font-semibold"
+            : "text-[var(--app-text-secondary)] hover:bg-[var(--app-hover)] hover:text-[var(--app-text-primary)]"
         }`;
         const content = <><Icon className="h-4 w-4 shrink-0" aria-hidden="true" /><span>{item.label}</span></>;
         if (item.destination.kind === "route") {

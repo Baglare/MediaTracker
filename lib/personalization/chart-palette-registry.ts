@@ -25,7 +25,8 @@ function status(
   return { ...STATUS_COPY[key], segmentColor, dotTone, rowActiveSurface, textTone };
 }
 
-export const STANDARD_CHART_STATUS_PRESENTATION: Record<ChartStatusKey, ChartStatusPresentation> = {
+// Önceki varsayılan: doygun durum renkleri. Artık "Canlı" paleti olarak seçilebilir.
+export const VIVID_CHART_STATUS_PRESENTATION: Record<ChartStatusKey, ChartStatusPresentation> = {
   completed: status("completed", "#34d399", "#34d399", "color-mix(in srgb, #34d399 14%, transparent)", "color-mix(in srgb, #34d399 68%, var(--app-text-primary))"),
   inProgress: status("inProgress", "#a78bfa", "#a78bfa", "color-mix(in srgb, #a78bfa 14%, transparent)", "color-mix(in srgb, #a78bfa 68%, var(--app-text-primary))"),
   planning: status("planning", "#7dd3fc", "#7dd3fc", "color-mix(in srgb, #7dd3fc 14%, transparent)", "color-mix(in srgb, #7dd3fc 68%, var(--app-text-primary))"),
@@ -46,13 +47,41 @@ function fixedStatuses(
   };
 }
 
+// Obi varsayılanı: kâğıt-mürekkep açıklık basamakları + tek vurgu. Devam eden en
+// parlak basamak, tamamlanan yeşil mürekkep (dünya rengini izleme açıksa aktif
+// dünyanın rengi). Dünya renkleri durumlara verilmez; onlar dünyaları anlatır.
+export const OBI_CHART_INK = "#3f9a6b";
+
+export const STANDARD_CHART_STATUS_PRESENTATION: Record<ChartStatusKey, ChartStatusPresentation> = fixedStatuses(
+  {
+    completed: OBI_CHART_INK,
+    inProgress: "color-mix(in srgb, var(--app-text-primary) 92%, var(--app-bg))",
+    planning: "color-mix(in srgb, var(--app-text-primary) 64%, var(--app-bg))",
+    paused: "color-mix(in srgb, var(--app-text-primary) 48%, var(--app-bg))",
+    dropped: "color-mix(in srgb, var(--app-text-primary) 34%, var(--app-bg))",
+  },
+  {
+    inProgress: "var(--app-text-primary)",
+    planning: "var(--app-text-secondary)",
+    paused: "var(--app-text-secondary)",
+    dropped: "var(--app-text-muted)",
+  },
+);
+
 export const CHART_PALETTE_REGISTRY: Readonly<Record<ChartPaletteId, ChartPaletteDefinition>> = {
   standard: {
     id: "standard",
     label: "Standart",
-    description: "Mevcut durum renklerini dengeli ve tanıdık biçimde kullanır.",
+    description: "Obi: kâğıt-mürekkep basamakları ve tamamlananlar için tek yeşil mürekkep.",
     followWorldCompletedColor: true,
     statuses: STANDARD_CHART_STATUS_PRESENTATION,
+  },
+  vivid: {
+    id: "vivid",
+    label: "Canlı",
+    description: "Önceki doygun durum renkleri: yeşil, mor, mavi, turuncu, kırmızı.",
+    followWorldCompletedColor: true,
+    statuses: VIVID_CHART_STATUS_PRESENTATION,
   },
   ocean: {
     id: "ocean",

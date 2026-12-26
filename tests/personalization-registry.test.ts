@@ -34,9 +34,9 @@ describe("world theme registry", () => {
   });
 
   it("preserves the established world color identities", () => {
-    expect(WORLD_THEME_REGISTRY.east).toMatchObject({ primary: "#e8b86a", secondary: "#d96f5b" });
-    expect(WORLD_THEME_REGISTRY.screen).toMatchObject({ primary: "#6fb0e0", secondary: "#e84a4a" });
-    expect(WORLD_THEME_REGISTRY.arch).toMatchObject({ primary: "#b8956a", secondary: "#9d4646" });
+    expect(WORLD_THEME_REGISTRY.east).toMatchObject({ primary: "#e2553a", secondary: "#9e2b1c" });
+    expect(WORLD_THEME_REGISTRY.screen).toMatchObject({ primary: "#3d7fd1", secondary: "#f2c14e" });
+    expect(WORLD_THEME_REGISTRY.arch).toMatchObject({ primary: "#b08a3e", secondary: "#7a2e24" });
   });
 });
 
@@ -44,6 +44,7 @@ describe("chart palette registry", () => {
   it("registers every selectable P5B palette", () => {
     expect(Object.keys(CHART_PALETTE_REGISTRY)).toEqual([
       "standard",
+      "vivid",
       "ocean",
       "pastel",
       "high_contrast",
@@ -52,9 +53,11 @@ describe("chart palette registry", () => {
     ]);
   });
 
-  it("models the current Right Rail colors as the standard palette", () => {
+  it("uses the Obi ink ramp as standard and keeps the previous colors as vivid", () => {
     expect(CHART_PALETTE_REGISTRY.standard.followWorldCompletedColor).toBe(true);
-    expect(STANDARD_CHART_STATUS_PRESENTATION).toMatchObject({
+    expect(STANDARD_CHART_STATUS_PRESENTATION.completed.segmentColor).toBe("#3f9a6b");
+    expect(STANDARD_CHART_STATUS_PRESENTATION.inProgress.segmentColor).toContain("var(--app-text-primary)");
+    expect(CHART_PALETTE_REGISTRY.vivid.statuses).toMatchObject({
       completed: { segmentColor: "#34d399", dotTone: "#34d399" },
       inProgress: { segmentColor: "#a78bfa" },
       planning: { segmentColor: "#7dd3fc" },

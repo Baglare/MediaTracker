@@ -37,6 +37,7 @@ import { calculateDashboardStats } from "@/lib/dashboard-stats";
 import type { GlobalSearchCategory } from "@/lib/global-search-types";
 import { calculateUserProgression } from "@/lib/user-progression";
 import type { MediaType } from "@/lib/types";
+import { useUrlLibrarySearch } from "@/hooks/use-url-library-search";
 const LibraryFeature = dynamic(
   () => import("@/features/library/components/library-feature"),
 );
@@ -82,13 +83,12 @@ export default function HomePage() {
   const releases = useReleaseCalendar({ ownerScope: library.ownerScope, mediaList: library.mediaList, libraryReady: library.isLoaded && library.libraryIntegrity === "valid" });
   const preferences = usePersistedPreferences();
   const layout = useLayoutPreferences();
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchQuery, setSearchQuery] = useUrlLibrarySearch(searchParams);
   const [discoverPrefill, setDiscoverPrefill] = useState<{
     query: string;
     category: GlobalSearchCategory;
     token: number;
   } | null>(null);
-
   const mutationApi = useMemo(
     () => ({
       saveMedia: library.saveMedia,

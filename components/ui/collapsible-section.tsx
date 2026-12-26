@@ -70,13 +70,13 @@ export function CollapsibleSection({
         onClick={toggle}
         aria-expanded={open}
         aria-controls={contentId}
-        className="flex w-full items-start justify-between gap-3 rounded-xl border border-[var(--app-border)] bg-[var(--app-surface-1)] px-4 py-3 text-left transition-colors hover:bg-[var(--app-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)] motion-reduce:transition-none"
+        className="flex w-full items-start justify-between gap-3 rounded-md border border-[var(--app-border)] bg-[var(--app-card-bg)] px-4 py-3.5 text-left transition-colors hover:bg-[var(--app-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)] motion-reduce:transition-none"
       >
         <span className="flex min-w-0 items-start gap-3">
           {icon && <span className="mt-0.5 shrink-0" aria-hidden="true">{icon}</span>}
           <span className="min-w-0">
             <span className="flex flex-wrap items-center gap-2">
-              <Heading className="text-sm font-semibold text-[var(--app-text-primary)]">
+              <Heading className="text-[16px] font-semibold text-[var(--app-text-primary)]">
                 {title}
               </Heading>
               {badge}
@@ -86,7 +86,7 @@ export function CollapsibleSection({
                 </span>
               )}
             </span>
-            <span className="mt-1 block text-xs leading-5 text-[var(--app-text-muted)]">
+            <span className="mt-1 block text-[14px] leading-5 text-[var(--app-text-muted)]">
               {description}
             </span>
           </span>

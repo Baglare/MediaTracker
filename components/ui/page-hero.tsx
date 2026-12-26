@@ -46,7 +46,7 @@ export function PageHero({
     <header
       data-page-hero-tone={tone}
       data-world={WORLD_BY_TONE[tone]}
-      className="page-hero relative overflow-hidden rounded-3xl border border-[var(--app-border)] shadow-[0_16px_42px_var(--app-shadow)]"
+      className="page-hero relative overflow-hidden rounded-md border border-[var(--app-border)]"
     >
       <span className="page-hero-motif pointer-events-none absolute inset-0" aria-hidden="true" />
       <div className="relative z-10">
@@ -60,18 +60,15 @@ export function PageHero({
         </nav>
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl">
-            {eyebrow && (
-              <p className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--w-primary-strong)]">
-                {eyebrow}
-              </p>
-            )}
-            <div className="flex items-center gap-3">
+            {/* Obi: üst etiket (eyebrow) çizilmez; başlık kendi ağırlığını taşır.
+                Prop geriye uyum için kabul edilir ve erişilebilir adın parçası olur. */}
+            <div className="flex items-center gap-3" aria-description={eyebrow}>
               {icon && (
                 <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl border border-[var(--w-border)] bg-[var(--w-soft)] text-[var(--w-primary-strong)]">
                   {icon}
                 </span>
               )}
-              <h1 className="text-2xl font-bold tracking-tight text-[var(--app-text-primary)] sm:text-3xl">{title}</h1>
+              <h1 className="obi-display text-[36px] text-[var(--app-text-primary)] sm:text-[48px]">{title}</h1>
             </div>
             <p className="mt-3 max-w-2xl text-sm leading-6 text-[var(--app-text-secondary)]">{description}</p>
           </div>

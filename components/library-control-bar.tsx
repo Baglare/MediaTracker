@@ -52,52 +52,39 @@ export default function LibraryControlBar({
   resultCount,
 }: LibraryControlBarProps) {
   return (
-    <div className="rounded-2xl border border-zinc-800/60 bg-zinc-900/30">
-      {/* Üst satır: search · medya ekle (R6.1: padding sıkılaştı).
-          R20: Mobilde Medya Ekle butonu search'in **altına** tam genişlikte
-          düşer; touch hedefi büyük kalır. sm+ aynı yatay diziliş. */}
-      <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 px-3 py-2.5 sm:px-4 sm:py-3 border-b border-zinc-800/60">
-        {/* Search */}
-        <div className="relative flex-1 min-w-0">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500 pointer-events-none" />
-          <input
-            type="text"
-            placeholder="Kütüphanende ara…"
-            value={searchQuery}
-            onChange={(e) => onSearchChange(e.target.value)}
-            // R17: resultCount badge `right-3`'te overlay. Sayı uzasa bile
-            // input metni çarpışmasın diye sağ padding'i koşullu büyütüyoruz.
-            // R20: mobilde input yüksekliği büyük (h-10) → rahat dokunma.
-            className={`w-full pl-9 h-10 sm:h-9 bg-zinc-950/60 border border-zinc-800 rounded-lg text-sm text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500/40 transition-colors ${
-              typeof resultCount === "number" ? "pr-10" : "pr-3"
-            }`}
-          />
-          {typeof resultCount === "number" && (
-            <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-mono tabular-nums text-zinc-500 pointer-events-none">
-              {resultCount}
-            </span>
-          )}
+    <div className="flex flex-col gap-4">
+      <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <h1 className="obi-display text-[44px] text-[var(--app-text-primary)] sm:text-[56px]">Kütüphanem</h1>
+        <div className="flex flex-col gap-2.5 sm:w-[min(560px,60%)] sm:flex-row sm:items-center">
+          <div className="relative min-w-0 flex-1">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--app-text-muted)]" />
+            <input
+              type="text"
+              placeholder="Kütüphanende ara: başlık, tür, etiket"
+              aria-label="Kütüphanende ara"
+              value={searchQuery}
+              onChange={(e) => onSearchChange(e.target.value)}
+              className={`h-10 w-full rounded-md border border-[var(--app-border-strong)] bg-[var(--app-input-bg)] pl-9 text-[15px] text-[var(--app-text-primary)] placeholder:text-[var(--app-text-muted)] transition-colors focus:border-[var(--app-focus)] focus:outline-none ${
+                typeof resultCount === "number" ? "pr-12" : "pr-3"
+              }`}
+            />
+            {typeof resultCount === "number" && (
+              <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[13px] tabular-nums text-[var(--app-text-muted)]">
+                {resultCount}
+              </span>
+            )}
+          </div>
+          <button
+            type="button"
+            onClick={onAddMedia}
+            className="inline-flex h-10 shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-md bg-[var(--app-text-primary)] px-4 text-[15px] font-semibold text-[var(--app-bg)] transition-opacity hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--app-bg)]"
+          >
+            <Plus className="h-4 w-4" />
+            <span>Medya ekle</span>
+          </button>
         </div>
-
-        {/* Add — R20: mobilde tam genişlik + h-10; sm+'da kompakt */}
-        <button
-          type="button"
-          onClick={onAddMedia}
-          className="inline-flex items-center justify-center gap-1.5 w-full sm:w-auto h-10 sm:h-9 px-3 rounded-lg text-[13px] sm:text-xs font-medium bg-amber-500/15 text-amber-200 ring-1 ring-amber-500/40 hover:bg-amber-500/25 transition-colors cursor-pointer whitespace-nowrap"
-        >
-          <Plus className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
-          <span>Medya Ekle</span>
-        </button>
       </div>
-
-      {/* R18.1: Filtre bloğu artık sadece **Dünya** segmented switcher
-          taşıyor. Eski "Tür" bloğu kaldırıldı (tür seçimi WorldHero alt
-          pill'leri üzerinden), "Durum" bloğu page.tsx'te WorldHero'nun
-          altına bağımsız bir satır olarak yerleştirildi.
-          R20: WorldSwitcher mobilde taşmasın diye yatay scroll wrapper'a
-          alındı (kontrollü flex-nowrap + overflow-x-auto). sm+'da wrap
-          davranışı (gerekirse) korunur. */}
-      <div className="px-3 py-2.5 sm:px-4 sm:py-3 overflow-x-auto scrollbar-hide -mx-px">
+      <div className="scrollbar-hide -mx-1 overflow-x-auto overflow-y-hidden px-1">
         <WorldSwitcher activeTheme={themeFilter} onThemeChange={onThemeChange} />
       </div>
     </div>
@@ -131,7 +118,7 @@ export function LibrarySectionControls({
         <select
           value={sortBy}
           onChange={(e) => onSortChange(e.target.value as LibrarySort)}
-          className="appearance-none pl-7 pr-7 py-1.5 bg-zinc-900/60 border border-zinc-800 rounded-lg text-xs font-medium text-zinc-200 cursor-pointer hover:bg-zinc-800/60 focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500/40 transition-colors"
+          className="h-8 appearance-none rounded-md border border-[var(--app-border)] bg-[var(--app-input-bg)] pl-7 pr-7 text-[13px] font-medium text-[var(--app-text-primary)] cursor-pointer transition-colors hover:bg-[var(--app-hover)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
           aria-label="Sıralama"
         >
           {SORT_OPTIONS.map((opt) => (
@@ -152,7 +139,7 @@ export function LibrarySectionControls({
 
       {/* View toggle */}
       <div
-        className="inline-flex rounded-lg border border-zinc-800 bg-zinc-900/60 p-0.5"
+        className="inline-flex rounded-md border border-[var(--app-border)] p-0.5"
         role="group"
         aria-label="Görünüm"
       >

@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+@theme inline {
+  --font-sans: var(--font-onest), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
 .brand-mark {
   background-color: var(--app-logo-color, var(--app-text-primary));
   mask: url("/brand/media-tracker-mark.svg") center / contain no-repeat;
@@ -38,55 +43,6 @@
 }
 .r14-hero-pills-enter {
   animation: r14-hero-pills-enter 380ms ease-out 120ms both;
-}
-
-/* Glyph dünya-spesifik karakter — !important sebebi: WorldHero glyph span'ı
-   inline style ile box-shadow'unu yazıyor, class-level override için lazım.
-   Renk değişkenleri data-world scope'undan resolve olur. */
-
-.r14-glyph-east {
-  /* Sıcak gold mürekkep parıltısı + hafif inset altın çizgi */
-  text-shadow:
-    0 0 10px color-mix(in srgb, var(--w-primary) 55%, transparent),
-    0 1px 0 color-mix(in srgb, var(--w-secondary) 50%, transparent);
-  box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--w-primary) 38%, transparent),
-    0 0 14px color-mix(in srgb, var(--w-primary) 22%, transparent) !important;
-}
-
-.r14-glyph-screen {
-  /* Lens / kamera hissi: ince çift halka + soft cyan glow */
-  box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--w-primary) 36%, transparent),
-    0 0 0 3px color-mix(in srgb, var(--w-primary) 14%, transparent),
-    0 0 14px color-mix(in srgb, var(--w-primary) 28%, transparent) !important;
-  text-shadow:
-    0 0 6px color-mix(in srgb, var(--w-primary-strong) 35%, transparent);
-}
-
-.r14-glyph-arch {
-  /* Wax seal hissi: sıcak kırmızı outer halka + iç altın çekirdek */
-  box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--w-secondary) 45%, transparent),
-    0 0 0 2px color-mix(in srgb, var(--w-secondary) 20%, transparent),
-    0 0 14px color-mix(in srgb, var(--w-primary) 25%, transparent) !important;
-  text-shadow:
-    0 0 8px color-mix(in srgb, var(--w-secondary) 50%, transparent);
-}
-
-/* Type pill'ler için minik dünya-specific aktif feedback. Doğu pill'leri
-   V5A.4 ikon animasyonlarını zaten kullandığı için bu ek dekorasyona
-   girmiyor. Sadece Kadraj/Arşiv için aktif pill'in iç/dış glow'u. */
-
-.r14-pill-screen-active {
-  box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--w-primary) 50%, transparent),
-    0 0 0 2px color-mix(in srgb, var(--w-primary) 12%, transparent);
-}
-.r14-pill-arch-active {
-  box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--w-secondary) 45%, transparent),
-    0 0 8px color-mix(in srgb, var(--w-secondary) 18%, transparent);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -631,30 +587,30 @@
 }
 
 [data-resolved-accent="east"] {
-  --app-accent: #e8b86a;
-  --app-accent-strong: #f3c878;
-  --app-accent-soft: rgba(232, 184, 106, 0.16);
-  --app-accent-contrast: #2c1a08;
-  --app-focus: #e8b86a;
-  --app-selected: rgba(232, 184, 106, 0.16);
+  --app-accent: #e2553a;
+  --app-accent-strong: #f07a5f;
+  --app-accent-soft: rgba(226, 85, 58, 0.16);
+  --app-accent-contrast: #2a0c06;
+  --app-focus: #e2553a;
+  --app-selected: rgba(226, 85, 58, 0.16);
 }
 
 [data-resolved-accent="screen"] {
-  --app-accent: #6fb0e0;
-  --app-accent-strong: #92c4ec;
-  --app-accent-soft: rgba(111, 176, 224, 0.16);
-  --app-accent-contrast: #0a1622;
-  --app-focus: #6fb0e0;
-  --app-selected: rgba(111, 176, 224, 0.16);
+  --app-accent: #3d7fd1;
+  --app-accent-strong: #6fa2e6;
+  --app-accent-soft: rgba(61, 127, 209, 0.16);
+  --app-accent-contrast: #07142a;
+  --app-focus: #3d7fd1;
+  --app-selected: rgba(61, 127, 209, 0.16);
 }
 
 [data-resolved-accent="arch"] {
-  --app-accent: #b8956a;
-  --app-accent-strong: #d4b385;
-  --app-accent-soft: rgba(184, 149, 106, 0.16);
-  --app-accent-contrast: #2a1810;
-  --app-focus: #b8956a;
-  --app-selected: rgba(184, 149, 106, 0.16);
+  --app-accent: #b08a3e;
+  --app-accent-strong: #d1ae63;
+  --app-accent-soft: rgba(176, 138, 62, 0.16);
+  --app-accent-contrast: #241a08;
+  --app-focus: #b08a3e;
+  --app-selected: rgba(176, 138, 62, 0.16);
 }
 
 [data-resolved-accent="neutral"] {
@@ -681,38 +637,38 @@
 
 /* Doğu — sıcak altın + lake kırmızı */
 [data-world="east"] {
-  --w-primary: #e8b86a;
-  --w-primary-strong: #f3c878;
-  --w-secondary: #d96f5b;
-  --w-ink: #2c1a08;
-  --w-soft: rgba(232, 184, 106, 0.14);
-  --w-border: rgba(232, 184, 106, 0.38);
-  --w-glow: rgba(232, 184, 106, 0.28);
-  --w-chart-primary: #e8b86a;
+  --w-primary: #e2553a;
+  --w-primary-strong: #f07a5f;
+  --w-secondary: #9e2b1c;
+  --w-ink: #2a0c06;
+  --w-soft: rgba(226, 85, 58, 0.14);
+  --w-border: rgba(226, 85, 58, 0.42);
+  --w-glow: rgba(226, 85, 58, 0.24);
+  --w-chart-primary: #e2553a;
 }
 
 /* Kadraj — sinema mavisi + spot kırmızı */
 [data-world="screen"] {
-  --w-primary: #6fb0e0;
-  --w-primary-strong: #92c4ec;
-  --w-secondary: #e84a4a;
-  --w-ink: #0a1622;
-  --w-soft: rgba(111, 176, 224, 0.14);
-  --w-border: rgba(111, 176, 224, 0.36);
-  --w-glow: rgba(111, 176, 224, 0.28);
-  --w-chart-primary: #6fb0e0;
+  --w-primary: #3d7fd1;
+  --w-primary-strong: #6fa2e6;
+  --w-secondary: #f2c14e;
+  --w-ink: #07142a;
+  --w-soft: rgba(61, 127, 209, 0.16);
+  --w-border: rgba(61, 127, 209, 0.44);
+  --w-glow: rgba(61, 127, 209, 0.24);
+  --w-chart-primary: #3d7fd1;
 }
 
 /* Arşiv — parşömen altını + mum mührü kırmızısı */
 [data-world="arch"] {
-  --w-primary: #b8956a;
-  --w-primary-strong: #d4b385;
-  --w-secondary: #9d4646;
-  --w-ink: #2a1810;
-  --w-soft: rgba(184, 149, 106, 0.14);
-  --w-border: rgba(184, 149, 106, 0.36);
-  --w-glow: rgba(184, 149, 106, 0.28);
-  --w-chart-primary: #b8956a;
+  --w-primary: #b08a3e;
+  --w-primary-strong: #d1ae63;
+  --w-secondary: #7a2e24;
+  --w-ink: #241a08;
+  --w-soft: rgba(176, 138, 62, 0.16);
+  --w-border: rgba(176, 138, 62, 0.44);
+  --w-glow: rgba(176, 138, 62, 0.24);
+  --w-chart-primary: #b08a3e;
 }
 
 /* R16 cleanup: R10'da tanımlanan .text-world-primary / .bg-world-soft /
@@ -729,6 +685,7 @@ body {
   background-color: var(--app-bg);
   color: var(--app-text-primary);
   font-family:
+    var(--font-onest),
     system-ui,
     -apple-system,
     BlinkMacSystemFont,
@@ -876,58 +833,36 @@ body {
   transform: none !important;
 }
 
-[data-world="east"] > .world-identity-motif {
-  background: linear-gradient(120deg, transparent 68%, color-mix(in srgb, var(--w-secondary) 28%, transparent) 69% 70%, transparent 71%);
+/* Obi: dünya motifleri desen değil, kuşaktır. Başlığın alt kenarında
+   dünyanın baskı renginde düz bir şerit; Kadraj ve Arşiv kendi işaretini
+   (kare oranı / mühür) tek bir geometrik şekille ekler. */
+[data-world] > .world-identity-motif,
+[data-page-hero-tone] .page-hero-motif {
+  background: linear-gradient(to top, var(--w-band) 0 6px, transparent 6px);
+  mask-image: none;
 }
 
-[data-world="screen"] > .world-identity-motif {
-  background:
-    radial-gradient(circle at 88% 50%, transparent 0 22px, color-mix(in srgb, var(--w-primary) 32%, transparent) 23px 25px, transparent 26px),
-    repeating-linear-gradient(90deg, transparent 0 10px, color-mix(in srgb, var(--w-primary) 18%, transparent) 11px 18px, transparent 19px 29px);
-  background-size: auto, 180px 10px;
-  background-position: center, right 10px bottom 9px;
-  background-repeat: no-repeat;
-}
-
-[data-world="arch"] > .world-identity-motif {
-  background:
-    radial-gradient(circle at 90% 52%, color-mix(in srgb, var(--w-secondary) 24%, transparent) 0 15px, transparent 16px),
-    repeating-linear-gradient(90deg, transparent 0 12px, color-mix(in srgb, var(--w-primary) 22%, transparent) 13px 16px, transparent 17px 26px);
-}
-
-[data-page-hero-tone="social"] .page-hero-motif {
-  background:
-    radial-gradient(circle at 82% 28%, color-mix(in srgb, var(--app-accent) 32%, transparent) 0 3px, transparent 4px),
-    radial-gradient(circle at 91% 64%, color-mix(in srgb, var(--app-accent) 22%, transparent) 0 4px, transparent 5px),
-    linear-gradient(118deg, transparent 70%, color-mix(in srgb, var(--app-accent) 14%, transparent) 70.5% 71%, transparent 71.5%);
-}
-
+[data-page-hero-tone="social"] .page-hero-motif,
 [data-page-hero-tone="progression"] .page-hero-motif {
-  background:
-    radial-gradient(circle at 86% 50%, transparent 0 48px, color-mix(in srgb, var(--app-warning) 24%, transparent) 49px 51px, transparent 52px),
-    conic-gradient(from 45deg at 86% 50%, transparent 0 11%, color-mix(in srgb, var(--app-warning) 16%, transparent) 12% 13%, transparent 14% 36%, color-mix(in srgb, var(--app-warning) 16%, transparent) 37% 38%, transparent 39%);
+  background: linear-gradient(to top, var(--app-text-primary) 0 3px, transparent 3px);
 }
 
 [data-page-hero-tone="east"] .page-hero-motif {
   background:
-    linear-gradient(118deg, transparent 67%, color-mix(in srgb, var(--w-secondary) 30%, transparent) 67.5% 68.2%, transparent 68.8%),
-    linear-gradient(122deg, transparent 76%, color-mix(in srgb, var(--w-primary) 34%, transparent) 76.4% 77%, transparent 77.6%);
+    radial-gradient(circle at 88% 46%, var(--w-band) 0 44px, transparent 45px),
+    linear-gradient(to top, var(--w-band) 0 6px, transparent 6px);
 }
 
 [data-page-hero-tone="screen"] .page-hero-motif {
   background:
-    radial-gradient(circle at 86% 50%, transparent 0 38px, color-mix(in srgb, var(--w-primary) 28%, transparent) 39px 42px, transparent 43px 54px, color-mix(in srgb, var(--w-secondary) 20%, transparent) 55px 57px, transparent 58px),
-    repeating-linear-gradient(90deg, transparent 0 15px, color-mix(in srgb, var(--w-primary) 16%, transparent) 16px 27px, transparent 28px 43px);
-  background-size: auto, 260px 16px;
-  background-position: center, right 24px bottom 20px;
-  background-repeat: no-repeat;
+    linear-gradient(var(--w-band), var(--w-band)) no-repeat right 40px center / 148px 80px,
+    linear-gradient(to top, var(--w-band) 0 6px, transparent 6px);
 }
 
 [data-page-hero-tone="arch"] .page-hero-motif {
   background:
-    radial-gradient(circle at 89% 54%, color-mix(in srgb, var(--w-secondary) 22%, transparent) 0 24px, transparent 25px),
-    repeating-linear-gradient(90deg, transparent 0 18px, color-mix(in srgb, var(--w-primary) 18%, transparent) 19px 23px, transparent 24px 38px),
-    linear-gradient(0deg, transparent 0 28%, color-mix(in srgb, var(--w-primary) 22%, transparent) 29% 31%, transparent 32% 62%, color-mix(in srgb, var(--w-primary) 18%, transparent) 63% 65%, transparent 66%);
+    radial-gradient(circle at 88% 50%, transparent 0 34px, var(--w-band) 35px 39px, transparent 40px),
+    linear-gradient(to top, var(--w-band) 0 6px, transparent 6px);
 }
 
 .app-input {
@@ -1033,7 +968,7 @@ body,
 /* Manga — yin-yang spin + settle (overshoot eased) */
 .v5a-yin-anim {
   transform-origin: center;
-  animation: v5a-yin-spin 600ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation: v5a-yin-spin 600ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 @keyframes v5a-yin-spin {
   from { transform: rotate(-140deg); opacity: 0.55; }
@@ -1065,170 +1000,5 @@ body,
     filter: none !important;
     transform: none !important;
     opacity: 1 !important;
-  }
-}
-
-/* ============================================ */
-/* R13 — World Macro Transitions               */
-/* ============================================ */
-/* Dünya değişiminde tek seferlik, transform/opacity tabanlı, loopsuz
-   katmanlar. JS tarafı ([components/world-transition.tsx]) prop değişimi
-   yakaladığında overlay'i mount eder; animasyon süresi dolunca DOM'dan
-   kaldırır. Tüm katmanlar pointer-events: none (parent zaten ekliyor) ve
-   layout shift yaratmaz (position: absolute). Reduced-motion'da JS de
-   skip eder, CSS de kapatır (defense in depth). */
-
-/* R13.1: Görünürlük artırıldı — slash kalın + parlak, aperture kalın çerçeve,
-   seal daha belirgin. Süreler 700–1400ms aralığında kaldı (loop yok). */
-
-/* Doğu — diagonal light sweep + sıcak tint */
-.r13-east-tint {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    1100px 700px at 35% 40%,
-    color-mix(in srgb, var(--w-primary) 18%, transparent),
-    transparent 65%
-  );
-  opacity: 0;
-  animation: r13-east-tint 1100ms ease-out forwards;
-}
-@keyframes r13-east-tint {
-  0%   { opacity: 0; }
-  35%  { opacity: 1; }
-  100% { opacity: 0; }
-}
-
-.r13-east-slash {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 220vmax;
-  height: 18px;                  /* R13.1: 6 → 18 */
-  margin: -9px 0 0 -110vmax;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    color-mix(in srgb, var(--w-primary) 30%, transparent) 30%,
-    var(--w-primary) 47%,
-    var(--w-primary-strong) 50%, /* parlak çekirdek */
-    var(--w-primary) 53%,
-    color-mix(in srgb, var(--w-secondary) 60%, transparent) 70%,
-    transparent 100%
-  );
-  filter: drop-shadow(0 0 24px var(--w-primary))
-          drop-shadow(0 0 8px var(--w-primary-strong));
-  transform: rotate(-22deg) translateX(-65%);
-  opacity: 0;
-  animation: r13-east-slash 1000ms cubic-bezier(0.22, 0.9, 0.34, 1) forwards;
-}
-@keyframes r13-east-slash {
-  0%   { transform: rotate(-22deg) translateX(-65%); opacity: 0; }
-  10%  { opacity: 1; }
-  85%  { opacity: 1; }
-  100% { transform: rotate(-22deg) translateX(65%); opacity: 0; }
-}
-
-/* Kadraj — aperture açılışı + projektör sweep */
-.r13-screen-aperture {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 60vmax;
-  height: 60vmax;
-  margin: -30vmax 0 0 -30vmax;
-  border-radius: 9999px;
-  border: 6px solid color-mix(in srgb, var(--w-primary) 90%, transparent); /* 1 → 6 */
-  box-shadow:
-    0 0 120px color-mix(in srgb, var(--w-primary) 65%, transparent),
-    inset 0 0 90px color-mix(in srgb, var(--w-primary) 40%, transparent);
-  transform: scale(0);
-  opacity: 0;
-  animation: r13-screen-aperture 1200ms cubic-bezier(0.16, 0.84, 0.34, 1) forwards;
-}
-@keyframes r13-screen-aperture {
-  0%   { transform: scale(0);    opacity: 0; }
-  25%  { opacity: 1; }
-  100% { transform: scale(1.4);  opacity: 0; }
-}
-
-.r13-screen-beam {
-  position: absolute;
-  top: 50%;
-  left: -5%;
-  width: 110%;
-  height: 64px;                  /* 28 → 64 */
-  margin-top: -32px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    color-mix(in srgb, var(--w-primary) 75%, transparent) 50%,
-    color-mix(in srgb, var(--w-secondary) 50%, transparent) 70%,
-    transparent 100%
-  );
-  filter: blur(6px);
-  transform-origin: center;
-  transform: scaleX(0);
-  opacity: 0;
-  animation: r13-screen-beam 1100ms ease-out forwards;
-}
-@keyframes r13-screen-beam {
-  0%   { transform: scaleX(0); opacity: 0; }
-  35%  { transform: scaleX(1); opacity: 1; }
-  100% { transform: scaleX(1); opacity: 0; }
-}
-
-/* Arşiv — wax seal stamp + ink spread */
-.r13-arch-ink {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    circle at 50% 50%,
-    color-mix(in srgb, var(--w-primary) 35%, transparent) 0%,
-    color-mix(in srgb, var(--w-secondary) 18%, transparent) 25%,
-    transparent 60%
-  );
-  transform: scale(0.4);
-  opacity: 0;
-  animation: r13-arch-ink 1000ms ease-out forwards;
-}
-@keyframes r13-arch-ink {
-  0%   { transform: scale(0.4); opacity: 0; }
-  40%  { opacity: 1; }
-  100% { transform: scale(1.5); opacity: 0; }
-}
-
-.r13-arch-seal {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 280px;                  /* 220 → 280 */
-  height: 280px;
-  margin: -140px 0 0 -140px;
-  border-radius: 9999px;
-  border: 6px solid color-mix(in srgb, var(--w-secondary) 95%, transparent); /* 3 → 6 */
-  box-shadow:
-    0 0 60px color-mix(in srgb, var(--w-secondary) 70%, transparent),
-    inset 0 0 50px color-mix(in srgb, var(--w-primary) 40%, transparent);
-  transform: scale(2.4);
-  opacity: 0;
-  animation: r13-arch-seal 900ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-}
-@keyframes r13-arch-seal {
-  0%   { transform: scale(2.4); opacity: 0; }
-  45%  { transform: scale(1);   opacity: 1; }
-  100% { transform: scale(1);   opacity: 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .r13-east-tint,
-  .r13-east-slash,
-  .r13-screen-aperture,
-  .r13-screen-beam,
-  .r13-arch-ink,
-  .r13-arch-seal {
-    animation: none !important;
-    opacity: 0 !important;
-    transform: none !important;
   }
 }

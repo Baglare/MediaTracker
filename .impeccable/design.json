@@ -1,0 +1,471 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-21T06:53:36+00:00",
+  "title": "Design System: MediaTracker",
+  "extensions": {
+    "colorMeta": {
+      "obsidian-ground": {
+        "role": "neutral",
+        "displayName": "Obsidyen Zemin",
+        "canonical": "oklch(14.1% 0.004 286)",
+        "tonalRamp": [
+          "#0b0b0d",
+          "#212124",
+          "#3a3a3d",
+          "#5d5d60",
+          "#808083",
+          "#a4a4a7",
+          "#cacacd",
+          "#eeeef1"
+        ]
+      },
+      "paper-ink": {
+        "role": "neutral",
+        "displayName": "Kâğıt Mürekkep",
+        "canonical": "oklch(98.5% 0.000 90)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#222222",
+          "#3a3a3a",
+          "#5d5d5d",
+          "#808080",
+          "#a4a4a4",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "muted-text": {
+        "role": "neutral",
+        "displayName": "Sessiz Metin",
+        "canonical": "oklch(65.3% 0.013 286)",
+        "tonalRamp": [
+          "#0b0a11",
+          "#212128",
+          "#3a3a41",
+          "#5d5d65",
+          "#7f7f88",
+          "#a4a4ad",
+          "#c9c9d3",
+          "#ededf7"
+        ]
+      },
+      "neutral-band": {
+        "role": "neutral",
+        "displayName": "Nötr Kuşak",
+        "canonical": "oklch(30.4% 0.012 286)",
+        "tonalRamp": [
+          "#0b0a10",
+          "#212128",
+          "#3a3a41",
+          "#5d5d65",
+          "#7f7f88",
+          "#a3a4ac",
+          "#c9c9d3",
+          "#ededf7"
+        ]
+      },
+      "east-vermilion": {
+        "role": "primary",
+        "displayName": "Doğu Vermilyonu",
+        "canonical": "oklch(63.3% 0.181 33)",
+        "tonalRamp": [
+          "#230000",
+          "#4e0000",
+          "#7e0000",
+          "#ac1d00",
+          "#d64a2f",
+          "#f08069",
+          "#fbb8a9",
+          "#ffe9e4"
+        ]
+      },
+      "east-band": {
+        "role": "primary",
+        "displayName": "Doğu Kuşağı",
+        "canonical": "oklch(56.4% 0.176 32)",
+        "tonalRamp": [
+          "#220000",
+          "#4d0000",
+          "#7d0000",
+          "#ab2109",
+          "#d54c35",
+          "#ee816d",
+          "#fab8ab",
+          "#ffe9e4"
+        ]
+      },
+      "screen-cobalt": {
+        "role": "secondary",
+        "displayName": "Kadraj Kobaltı",
+        "canonical": "oklch(59.4% 0.143 255)",
+        "tonalRamp": [
+          "#000a23",
+          "#001f50",
+          "#003680",
+          "#175dab",
+          "#3f81d3",
+          "#74a7ea",
+          "#afcdf4",
+          "#e6effc"
+        ]
+      },
+      "screen-band": {
+        "role": "secondary",
+        "displayName": "Kadraj Kuşağı",
+        "canonical": "oklch(53.2% 0.146 257)",
+        "tonalRamp": [
+          "#000924",
+          "#001e51",
+          "#003583",
+          "#1c5bae",
+          "#4280d6",
+          "#75a6ec",
+          "#b0cdf6",
+          "#e6effd"
+        ]
+      },
+      "arch-ochre": {
+        "role": "tertiary",
+        "displayName": "Arşiv Okrası",
+        "canonical": "oklch(65.5% 0.104 82)",
+        "tonalRamp": [
+          "#140900",
+          "#321d00",
+          "#543300",
+          "#7a5600",
+          "#9f7a2c",
+          "#bea068",
+          "#dac8a9",
+          "#f3eee4"
+        ]
+      },
+      "arch-band": {
+        "role": "tertiary",
+        "displayName": "Arşiv Kuşağı",
+        "canonical": "oklch(54.4% 0.087 80)",
+        "tonalRamp": [
+          "#130900",
+          "#301d00",
+          "#513400",
+          "#77581a",
+          "#9b7a40",
+          "#bba074",
+          "#d8c8af",
+          "#f3eee6"
+        ]
+      },
+      "surface-raised": {
+        "role": "neutral",
+        "displayName": "Yükseltilmiş Yüzey"
+      },
+      "card-face": {
+        "role": "neutral",
+        "displayName": "Kart Yüzü"
+      },
+      "graphite-edge": {
+        "role": "neutral",
+        "displayName": "Grafit Kenar"
+      },
+      "ash-text": {
+        "role": "neutral",
+        "displayName": "Kül Metin"
+      },
+      "arch-seal-ink": {
+        "role": "tertiary",
+        "displayName": "Mühür Mürekkebi"
+      },
+      "other-band": {
+        "role": "neutral",
+        "displayName": "Diğer Kuşak"
+      },
+      "band-paper": {
+        "role": "neutral",
+        "displayName": "Kuşak Kâğıdı"
+      },
+      "band-white": {
+        "role": "neutral",
+        "displayName": "Kuşak Beyazı"
+      },
+      "projector-paper": {
+        "role": "neutral",
+        "displayName": "Projektör Kâğıdı"
+      },
+      "film-black": {
+        "role": "neutral",
+        "displayName": "Film Siyahı"
+      },
+      "obsidian-accent": {
+        "role": "neutral",
+        "displayName": "Obsidian Vurgusu (tema)"
+      },
+      "danger": {
+        "role": "neutral",
+        "displayName": "Tehlike"
+      },
+      "success": {
+        "role": "neutral",
+        "displayName": "Başarı"
+      },
+      "warning": {
+        "role": "neutral",
+        "displayName": "Uyarı"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Sayfa başlıkları: Ana sayfa, Kütüphanem, sekme sayfaları; dar kesim."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Dünya başlığı kuşağındaki dünya adı."
+      },
+      "band-numeral": {
+        "displayName": "Band Numeral",
+        "purpose": "Kapak kuşağındaki ilerleme sayısı."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Ana sayfa bölüm başlıkları ve özet satırı."
+      },
+      "card-title": {
+        "displayName": "Card Title",
+        "purpose": "Medya kartı başlığı; iki satıra kırpılır, hover'da açılır."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Açıklamalar ve alt başlıklar, en çok 60ch."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Tür satırı, durum çipleri, sayaçlar."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Kuşak durum etiketi, sekme tür listesi, menü bölüm adları; cümle düzeni."
+      },
+      "data": {
+        "displayName": "Data",
+        "purpose": "Geist Mono; yıl, puan ızgarası, kaynak kimliği."
+      }
+    },
+    "shadows": [
+      {
+        "name": "popover",
+        "value": "0 12px 28px -8px rgba(0,0,0,0.55)",
+        "purpose": "Kart içi hızlı puanlama menüsü; tek gerçek yükselti."
+      },
+      {
+        "name": "projector-frame",
+        "value": "inset 0 0 0 10px #050608",
+        "purpose": "Yalnız Kadraj geçişindeki ışık penceresinin film kenarı."
+      }
+    ],
+    "motion": [
+      {
+        "name": "obi-ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Kuşak, ölçer ve dünya geçişlerinin ortak eğrisi (--obi-ease)."
+      },
+      {
+        "name": "band-lift",
+        "value": "280ms",
+        "purpose": "Kart hover/odakta kapak kuşağının 4px yukarı kayması."
+      },
+      {
+        "name": "cover-brighten",
+        "value": "280ms ease",
+        "purpose": "Hover'da kapak brightness(1.07)."
+      },
+      {
+        "name": "meter-fill",
+        "value": "420ms",
+        "purpose": "Kuşak ölçeri genişlik değişimi."
+      },
+      {
+        "name": "surface-colour",
+        "value": "140ms ease",
+        "purpose": "Tema/yüzey zemin, kenar ve metin rengi geçişleri."
+      },
+      {
+        "name": "card-edge",
+        "value": "150ms",
+        "purpose": "Kart kenarının hover'da güçlenmesi."
+      },
+      {
+        "name": "world-east-cut",
+        "value": "900ms",
+        "purpose": "Doğu: bıçak çizgisi vermilyon kuşağı ikiye ayırır; tek seferlik."
+      },
+      {
+        "name": "world-screen-gate",
+        "value": "1000ms",
+        "purpose": "Kadraj: yarıktan açılan projektör kapısı, bir titreme, film şeritleri; tek seferlik."
+      },
+      {
+        "name": "world-arch-stamp",
+        "value": "1000ms",
+        "purpose": "Arşiv: çift çizgili okra mühür basılır ve kalkar; tek seferlik."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      },
+      {
+        "name": "card-container",
+        "value": "520px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ters çevrilmiş kâğıt-mürekkep birincil eylem; Kütüphanem başlığındaki 'Medya ekle'.",
+      "html": "<button class=\"ds-btn-primary\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg><span>Medya ekle</span></button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 16px; border: 0; border-radius: 6px; background: var(--app-text-primary, #fafafa); color: var(--app-bg, #09090b); font-family: var(--font-archivo), Onest, system-ui, sans-serif; font-size: 15px; font-weight: 600; cursor: pointer; transition: opacity 150ms ease; } .ds-btn-primary:hover { opacity: 0.9; } .ds-btn-primary:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--app-bg, #09090b), 0 0 0 4px var(--app-focus, #a78bfa); } .ds-btn-primary:disabled { background: var(--app-surface-3, #3f3f46); color: var(--app-text-muted, #8f8f98); cursor: not-allowed; opacity: 1; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-icon",
+      "description": "Kenarlı ikincil eylem ('Parça ekle', 'Sezon ekle').",
+      "html": "<button class=\"ds-btn-secondary\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg><span>Sezon ekle</span></button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border: 1px solid var(--app-border-strong, #3f3f46); border-radius: 6px; background: transparent; color: var(--app-text-secondary, #d4d4d8); font-family: var(--font-archivo), Onest, system-ui, sans-serif; font-size: 13px; font-weight: 500; cursor: pointer; transition: background-color 150ms ease, color 150ms ease; } .ds-btn-secondary:hover { background: var(--app-hover, #27272a); color: var(--app-text-primary, #fafafa); } .ds-btn-secondary:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--app-focus, #a78bfa); }"
+    },
+    {
+      "name": "Search Input",
+      "kind": "input",
+      "refersTo": "input-search",
+      "description": "Kütüphanem başlığının sağındaki arama girdisi; odakta yalnız kenar değişir.",
+      "html": "<label class=\"ds-search\"><span class=\"ds-search-icon\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20 20-3.5-3.5\"/></svg></span><input type=\"text\" placeholder=\"Kütüphanende ara: başlık, tür, etiket\" aria-label=\"Kütüphanende ara\"><span class=\"ds-search-count\">128</span></label>",
+      "css": ".ds-search { position: relative; display: block; width: 360px; max-width: 100%; } .ds-search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); display: flex; color: var(--app-text-muted, #8f8f98); } .ds-search input { width: 100%; height: 40px; padding: 0 48px 0 36px; border: 1px solid var(--app-border-strong, #3f3f46); border-radius: 6px; background: var(--app-input-bg, #09090b); color: var(--app-text-primary, #fafafa); font-family: var(--font-archivo), Onest, system-ui, sans-serif; font-size: 15px; transition: border-color 140ms ease; } .ds-search input::placeholder { color: var(--app-text-muted, #8f8f98); } .ds-search input:focus { outline: none; border-color: var(--app-focus, #a78bfa); } .ds-search-count { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 13px; font-variant-numeric: tabular-nums; color: var(--app-text-muted, #8f8f98); }"
+    },
+    {
+      "name": "Sidebar Navigation",
+      "kind": "nav",
+      "refersTo": "nav-item",
+      "description": "Beş ana hedefli kenar çubuğu; aktif öğe tersine döner.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Ana menü\"><a class=\"ds-nav-item is-active\" href=\"#\" aria-current=\"page\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"7\" height=\"9\" rx=\"1\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"5\" rx=\"1\"/><rect x=\"14\" y=\"12\" width=\"7\" height=\"9\" rx=\"1\"/><rect x=\"3\" y=\"16\" width=\"7\" height=\"5\" rx=\"1\"/></svg><span>Ana sayfa</span></a><a class=\"ds-nav-item\" href=\"#\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M4 4v16M9 4v16M14 4l5 16\"/></svg><span>Kütüphanem</span></a><a class=\"ds-nav-item\" href=\"#\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20 20-3.5-3.5\"/></svg><span>Keşfet</span></a></nav>",
+      "css": ".ds-nav { display: flex; flex-direction: column; gap: 4px; width: 216px; padding: 12px; background: var(--app-surface-1, #18181b); border-right: 1px solid var(--app-border, #27272a); } .ds-nav-item { display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 12px; border-radius: 6px; color: var(--app-text-secondary, #d4d4d8); text-decoration: none; font-family: var(--font-archivo), Onest, system-ui, sans-serif; font-size: 15px; font-weight: 500; transition: background-color 150ms ease, color 150ms ease; } .ds-nav-item:hover { background: var(--app-hover, #27272a); color: var(--app-text-primary, #fafafa); } .ds-nav-item:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--app-focus, #a78bfa); } .ds-nav-item.is-active { background: var(--app-text-primary, #fafafa); color: var(--app-bg, #09090b); font-weight: 600; }"
+    },
+    {
+      "name": "Status Chip",
+      "kind": "chip",
+      "refersTo": "chip-status",
+      "description": "Durum filtresi çipleri; aktif çip birincil düğme gibi tersine döner.",
+      "html": "<div class=\"ds-chips\"><span class=\"ds-chips-label\">Durum</span><button class=\"ds-chip\">Tümü</button><button class=\"ds-chip is-active\" aria-pressed=\"true\">Devam Ediyor</button><button class=\"ds-chip\">Planlandı</button></div>",
+      "css": ".ds-chips { display: flex; align-items: center; gap: 6px; font-family: var(--font-archivo), Onest, system-ui, sans-serif; } .ds-chips-label { margin-right: 6px; font-size: 13px; font-weight: 600; color: var(--app-text-secondary, #d4d4d8); } .ds-chip { height: 32px; padding: 0 12px; border: 1px solid var(--app-border, #27272a); border-radius: 6px; background: transparent; color: var(--app-text-secondary, #d4d4d8); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; transition: background-color 150ms ease, color 150ms ease; } .ds-chip:hover { background: var(--app-hover, #27272a); color: var(--app-text-primary, #fafafa); } .ds-chip:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--app-focus, #a78bfa); } .ds-chip.is-active { border-color: transparent; background: var(--app-text-primary, #fafafa); color: var(--app-bg, #09090b); font-weight: 600; }"
+    },
+    {
+      "name": "World Tabs",
+      "kind": "nav",
+      "refersTo": "world-tab",
+      "description": "Dünya sekmeleri: ad + tür listesi, aktifte kuşak renginde 3px alt çizgi.",
+      "html": "<div class=\"ds-wtabs\" role=\"tablist\"><button class=\"ds-wtab\" role=\"tab\" style=\"--band:#fafafa\"><b><i></i>Tümü</b><small>her şey</small></button><button class=\"ds-wtab is-active\" role=\"tab\" aria-selected=\"true\" style=\"--band:#c8402a\"><b><i></i>Doğu</b><small>anime · manga · novel</small></button><button class=\"ds-wtab\" role=\"tab\" style=\"--band:#2d6bbf\"><b><i></i>Kadraj</b><small>film · dizi</small></button><button class=\"ds-wtab\" role=\"tab\" style=\"--band:#8a6a2f\"><b><i></i>Arşiv</b><small>kitap</small></button></div>",
+      "css": ".ds-wtabs { display: flex; gap: 4px; border-bottom: 1px solid var(--app-border, #27272a); font-family: var(--font-archivo), Onest, system-ui, sans-serif; } .ds-wtab { position: relative; margin-bottom: -1px; display: flex; flex-direction: column; align-items: flex-start; padding: 8px 16px 10px; border: 0; background: none; color: var(--app-text-muted, #8f8f98); font: inherit; text-align: left; cursor: pointer; transition: color 150ms ease; } .ds-wtab:hover, .ds-wtab.is-active { color: var(--app-text-primary, #fafafa); } .ds-wtab:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--app-focus, #a78bfa); } .ds-wtab b { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 600; } .ds-wtab i { width: 10px; height: 10px; border-radius: 2px; background: var(--band); } .ds-wtab small { margin-top: 2px; padding-left: 18px; font-size: 12px; font-weight: 500; color: var(--app-text-muted, #8f8f98); } .ds-wtab::after { content: ''; position: absolute; left: 8px; right: 8px; bottom: 0; height: 3px; border-radius: 2px 2px 0 0; background: var(--band); opacity: 0; transition: opacity 150ms ease; } .ds-wtab.is-active::after { opacity: 1; }"
+    },
+    {
+      "name": "Obi Media Card",
+      "kind": "card",
+      "refersTo": "media-card",
+      "description": "İmza bileşen: kapak sahnede, durum ve ilerleme dünya renginde düz kuşakta.",
+      "html": "<article class=\"ds-obi-card\" style=\"--obi:#c8402a\"><div class=\"ds-obi-cover\"><div class=\"ds-obi-art\"></div><div class=\"ds-obi-band\"><p class=\"ds-obi-status\">İzleniyor</p><p class=\"ds-obi-num\">12<span> / 24</span><em>bölüm</em></p><div class=\"ds-obi-meter\"><i style=\"width:50%\"></i></div></div></div><div class=\"ds-obi-body\"><h3>Örnek eser</h3><p>Anime · TV</p><button class=\"ds-obi-cta\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg><span>+1 bölüm</span></button></div></article>",
+      "css": ".ds-obi-card { width: 176px; overflow: hidden; border: 1px solid var(--app-border, #27272a); border-radius: 6px; background: var(--app-card-bg, #27272a); color: var(--app-text-primary, #fafafa); font-family: var(--font-archivo), Onest, system-ui, sans-serif; transition: border-color 150ms ease; } .ds-obi-card:hover { border-color: var(--app-border-strong, #3f3f46); } .ds-obi-cover { position: relative; aspect-ratio: 2 / 3; overflow: hidden; background: #17171b; } .ds-obi-art { position: absolute; inset: 0; background: radial-gradient(circle at 50% 35%, var(--obi) 0 40px, transparent 41px); transition: filter 280ms ease; } .ds-obi-card:hover .ds-obi-art { filter: brightness(1.07); } .ds-obi-band { position: absolute; left: 0; right: 0; bottom: 0; padding: 8px 12px 10px; background: var(--obi); color: #fff; transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-obi-card:hover .ds-obi-band, .ds-obi-card:focus-within .ds-obi-band { transform: translateY(-4px); } .ds-obi-status { margin: 0; font-size: 12px; font-weight: 600; line-height: 1; opacity: 0.9; } .ds-obi-num { margin: 6px 0 0; font-size: 24px; font-weight: 800;  letter-spacing: -0.02em; line-height: 0.95; font-variant-numeric: tabular-nums; } .ds-obi-num span { font-size: 16px; opacity: 0.75; } .ds-obi-num em { margin-left: 4px; font-style: normal; font-size: 12px; font-weight: 600; letter-spacing: 0; opacity: 0.75; } .ds-obi-meter { margin-top: 8px; height: 3px; background: rgba(255,255,255,0.3); } .ds-obi-meter i { display: block; height: 100%; background: #fff; transition: width 420ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-obi-body { display: flex; flex-direction: column; gap: 8px; padding: 12px; } .ds-obi-body h3 { margin: 0; font-size: 15px; font-weight: 600; line-height: 18px; letter-spacing: -0.01em; } .ds-obi-body p { margin: 0; font-size: 13px; color: var(--app-text-muted, #8f8f98); } .ds-obi-cta { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 36px; border: 0; border-radius: 6px; background: var(--app-text-primary, #fafafa); color: var(--app-bg, #09090b); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; } .ds-obi-cta:hover { opacity: 0.9; } .ds-obi-cta:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--app-focus, #a78bfa); } @media (prefers-reduced-motion: reduce) { .ds-obi-band, .ds-obi-meter i, .ds-obi-art { transition: none; } }"
+    },
+    {
+      "name": "World Hero Band",
+      "kind": "custom",
+      "refersTo": "world-hero",
+      "description": "Seçili dünyanın düz baskı renginde başlık kuşağı ve alt tür filtreleri.",
+      "html": "<section class=\"ds-whero\" style=\"--band:#2d6bbf\"><div><h2>Kadraj</h2><p>Film ve dizi koleksiyonların.</p></div><div class=\"ds-whero-pills\"><button class=\"is-active\" aria-pressed=\"true\">Tümü</button><button>Film</button><button>Dizi</button></div></section>",
+      "css": ".ds-whero { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 16px 24px; border-radius: 6px; background: var(--band); color: #fff; font-family: var(--font-archivo), Onest, system-ui, sans-serif; } .ds-whero h2 { margin: 0; font-size: 40px; font-weight: 800;  letter-spacing: -0.02em; line-height: 1; } .ds-whero p { margin: 6px 0 0; font-size: 14px; opacity: 0.85; } .ds-whero-pills { display: flex; gap: 6px; } .ds-whero-pills button { height: 36px; padding: 0 14px; border: 1px solid rgba(255,255,255,0.45); border-radius: 6px; background: transparent; color: #fff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: background-color 150ms ease; } .ds-whero-pills button:hover { background: rgba(255,255,255,0.15); } .ds-whero-pills button:focus-visible { outline: none; box-shadow: 0 0 0 2px #fff; } .ds-whero-pills button.is-active { border-color: transparent; background: #fff; color: #141416; }"
+    },
+    {
+      "name": "World Split",
+      "kind": "custom",
+      "refersTo": "world-split",
+      "description": "Ana sayfa özetinde tek şeridin dünya renklerine bölünmesi.",
+      "html": "<div class=\"ds-split\" role=\"img\" aria-label=\"Doğu 42, Kadraj 31, Arşiv 18\"><span style=\"flex-grow:42;background:#c8402a\"></span><span style=\"flex-grow:31;background:#2d6bbf\"></span><span style=\"flex-grow:18;background:#8a6a2f\"></span></div>",
+      "css": ".ds-split { display: flex; gap: 2px; width: 420px; max-width: 100%; height: 10px; overflow: hidden; border-radius: 2px; } .ds-split span { display: block; height: 100%; min-width: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Obi Kuşağı",
+    "overview": "Kapaklar sahnede, durum kuşakta. Japon kitap ve plak kapaklarını saran obi şeridi gibi, her eserin kapağının alt kısmını o eserin dünyasının baskı renginde düz bir kuşak sarar; durum, ilerleme sayısı ve ince ölçer o kuşakta okunur. Arayüzün geri kalanı bu kuşaklara sahne verecek kadar sessizdir: obsidyen zemin, kâğıt beyazı metin, kılçizgi kenarlar, 6 px köşeler. İstatistik kartı ızgarası ve üç sütunlu kalabalık panel düzeni bilinçli olarak reddedilir; açılışta kullanıcının kendi rafı (\"Devam ediyor\") ve tek satırlık bir özet görünür.\n\nÜç dünya (Doğu, Kadraj, Arşiv) süs değil kimliktir ve her biri yalnız kendi baskı rengini ve kendi materyalinden gelen tek bir hareketi taşır: Doğu'da kuşağı ikiye ayıran kılıç kesiği, Kadraj'da yarıktan açılan projektör kapısı, Arşiv'de basılıp kalkan okra mühür. Hareket tek seferliktir, döngü yoktur; `data-effects=\"off\"` ve `prefers-reduced-motion` her zaman kazanır. Tipografi tek bir groteskten (Onest) gelir; karakter, genişlik ekseninin dar kesimi ile gövdenin normal kesimi arasındaki gerilimden doğar.\n\nYoğunluk \"operate\" düzeyindedir: Türkçe, genel kitle, açıklama okumadan anlaşılır. Dünya adları her yerde içerdikleri türlerle birlikte yazılır (\"Doğu · anime, manga, novel\"). Dokuz hazır tema (koyu ve açık) aynı yapıyı `--app-*` tokenlarıyla yeniden renklendirir; dünya kuşak renkleri temadan bağımsızdır.",
+    "keyCharacteristics": [
+      "Düz baskı rengi kuşaklar; parlama, cam, yumuşak gradyan dolgu yok.",
+      "Tek grotesk, iki genişlik: başlık ve kuşak sayıları dar (wdth 78), gövde normal.",
+      "Birincil eylem dünya renginde değil, ters çevrilmiş kâğıt-mürekkep (açık zemin, koyu metin).",
+      "Dünya rengi içerikte (kuşak, sekme alt çizgisi, kare işaret) yaşar; kabukta yaşamaz.",
+      "Tek seferlik imza geçişleri, 900–1000 ms, `cubic-bezier(0.16, 1, 0.3, 1)`."
+    ],
+    "rules": [
+      {
+        "name": "The Print Colour Rule",
+        "body": "Kuşak düz bir baskı rengidir: `background` tek bir renk, beyaz metin. Kuşağa gradyan, parlama, saydamlık veya bulanıklık eklenmez.",
+        "section": "colors"
+      },
+      {
+        "name": "The Band vs Accent Rule",
+        "body": "Her dünyanın iki tonu vardır: koyu `--w-band` dolgu içindir, açık `--w-primary` metin ve odak içindir. Açık tonu dolgu yapmak beyaz metnin kontrastını bozar.",
+        "section": "colors"
+      },
+      {
+        "name": "The Content Carries the World Rule",
+        "body": "Bir kartın kuşak rengi kartın kendi türünden gelir (`.obi-east` / `.obi-screen` / `.obi-arch` / `.obi-other`), sayfanın seçili dünyasından değil. \"Tümü\" görünümünde bir rafta üç renk yan yana durabilir.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Grotesk Rule",
+        "body": "Bütün metin Onest'dur; hiyerarşi genişlik (78–82%) ve ağırlıkla kurulur, ikinci bir display ailesi eklenmez.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "Etiketler ve başlıklar cümle düzeninde yazılır (\"Medya ekle\", \"Devam ediyor\"). Büyük harf + geniş izleme yalnız Arşiv damgasının kendi içindedir.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Stage Rule",
+        "body": "Kartlar ve kuşaklar gölge taşımaz. Hover kenar rengini (`--app-border` → `--app-border-strong`) ve kapak parlaklığını (`brightness(1.07)`) değiştirir, kartı kaldırmaz.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** kuşakları düz baskı rengiyle doldur: Doğu #c8402a, Kadraj #2d6bbf, Arşiv #8a6a2f, diğer #4a4a52; metin her zaman beyaz.",
+      "**Do** kartın kuşak rengini kartın kendi türünden al (`.obi-east` / `.obi-screen` / `.obi-arch` / `.obi-other`), seçili sayfa dünyasından değil.",
+      "**Do** dünya adlarını her görünür yerde içerdiği türlerle birlikte yaz (\"Kadraj · film, dizi\").",
+      "**Do** başlıkları ve kuşak sayılarını Onest 700, -0.03em aralık ve `line-height: 1.02` ile kur; dar kesim (`font-stretch`) ve 800 ağırlık kullanma.",
+      "**Do** birincil eylemi tersine çevrilmiş kâğıt-mürekkep düğmesiyle göster (`--app-text-primary` zemin, `--app-bg` metin).",
+      "**Do** renkleri `--app-*` ve `--w-*` tokenlarından çek ki dokuz tema ve `data-density=\"compact\"` çalışmaya devam etsin.",
+      "**Do** hareketlerde `cubic-bezier(0.16, 1, 0.3, 1)` kullan, yalnız `transform`, `opacity`, `clip-path` ve renk animasyonla; her hareket tek seferlik olsun ve `data-effects=\"off\"` ile `prefers-reduced-motion` altında kapansın.",
+      "**Do** yeni kapak dizilerini raf (168/184px), ızgara (156/176px) veya liste kalıplarından biriyle kur."
+    ],
+    "donts": [
+      "**Don't** gradyan metin, cam/bulanık arka plan (`backdrop-filter`) ya da parlama gölgesi kullanma.",
+      "**Don't** kuşağa yumuşak gradyan, saydamlık veya ışıltı ekleme; kuşak bir baskı rengidir.",
+      "**Don't** başlıkların üstüne küçük büyük harfli üst etiket (eyebrow/kicker) koyma; sayfanın kimliğini başlığın kendisi taşır.",
+      "**Don't** emoji veya yazı karakteri ikonları kullanma; ikonlar çizgisel SVG'dir (lucide ya da elle çizilmiş dünya ikonları).",
+      "**Don't** döngüsel animasyon ekleme veya dünya geçişini dünya değişimi dışında (sekme geçişi, hidrasyon, medya ekleme) tetikleme.",
+      "**Don't** açık dünya vurgusunu (#e2553a, #3d7fd1, #b08a3e) beyaz metinli dolgu olarak kullanma; dolgu için kuşak tonları vardır.",
+      "**Don't** kartlara gölge, kalkma (`translateY`) veya dünya renginde kabuk kenarı verme; dünya rengi kuşakta yaşar.",
+      "**Don't** istatistik kartı ızgarası ya da ikon kutulu sayfa başlığı ile ana sayfayı kalabalıklaştırma."
+    ]
+  }
+}
