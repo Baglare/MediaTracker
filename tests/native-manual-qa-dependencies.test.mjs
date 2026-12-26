@@ -1,9 +1,12 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {runtimeGraph,resolvePackage,verifyIntegrity,build} from '../scripts/native-manual-qa-dependencies.mjs';
-const lock=JSON.parse(readFileSync(new URL('../package-lock.json',import.meta.url)));
+import {execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+import {runtimeGraph,resolvePackage,verifyIntegrity,build,sourceSha} from '../scripts/native-manual-qa-dependencies.mjs';
+// The operator tool packages the lockfile pinned at sourceSha, not today's lockfile.
+const repo=fileURLToPath(new URL('..',import.meta.url));
+const lock=JSON.parse(execFileSync('git',['-C',repo,'show',`${sourceSha}:package-lock.json`],{encoding:'utf8',maxBuffer:8*1024*1024}));
 test('exact operator graph retains nested Better Auth versions and Linux glibc Sharp',()=>{
   const graph=runtimeGraph(lock),byPath=new Map(graph.map(row=>[row.location,row]));
   assert.equal(byPath.get('node_modules/better-auth').version,'1.7.7');

@@ -18,7 +18,10 @@ function createNativeAuth() {
       await getNativePool().query('SELECT native_auth.register_email_verification($1,$2)', [proof.envelope, proof.signature]);
     });
   const instance = betterAuth({ ...options, emailVerification: mail.emailVerification,
-    emailAndPassword: { ...options.emailAndPassword, ...mail.emailAndPassword, password: nativePassword },
+    emailAndPassword: { ...options.emailAndPassword, ...mail.emailAndPassword, password: nativePassword,
+      // The reset deletes sessions inside its transaction, before the new hash is visible:
+      // a concurrent sign-in can still pass the check below. Revoke again after commit.
+      onPasswordReset: async ({ user }) => { await (await context).internalAdapter.deleteUserSessions(user.id); } },
     databaseHooks: { session: { create: { before: async session => {
       const user = await (await context).internalAdapter.findUserById(session.userId);
       if (user?.emailVerified !== true) return false;
